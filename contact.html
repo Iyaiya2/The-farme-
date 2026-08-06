@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — The Fame | Premium Meat</title>
+<meta name="description" content="Contactez l'équipe The Fame pour toute question sur nos produits ou notre réseau de distribution.">
+<link rel="icon" href="/img/the farme.png">
+<link rel="stylesheet" href="style.css">
+<style>
+/* Logo header agrandi */
+.brand img {
+  height: 78px;
+  width: auto;
+  transform: scale(1.45);
+  transform-origin: left center;
+}
+
+/* Hero : vidéo de fond en attente (à ajouter plus tard) */
+.hero {
+  position: relative;
+  overflow: visible;
+}
+.hero-bg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  height: 100%;
+  z-index: 0;
+  object-fit: cover;
+  object-position: center;
+}
+.hero-bg-overlay {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  height: 100%;
+  background: rgba(245, 239, 224, 0.15);
+  z-index: 0;
+  pointer-events: none;
+}
+.hero-left,
+.hero-right {
+  position: relative;
+  z-index: 1;
+}
+.hero-right {
+  overflow: visible !important;
+  width: 100% !important;
+  max-width: 1100px !important;
+}
+
+/* ==========================================================
+   PRODUITS SUR LE PLATEAU EN BOIS
+   Tout est calé en % par rapport au conteneur .product-scene,
+   qui suit lui-même le ratio réel de l'image du plateau
+   (aspect-ratio). Résultat : plateau ET sachets grandissent
+   ensemble, dans les mêmes proportions, sur toutes les tailles
+   d'écran — clamp()/min() adapte la taille globale en douceur
+   entre mobile et grand desktop, sans media queries séparées.
+   ========================================================== */
+
+.product-scene {
+  width: 100% !important;
+  max-width: 1100px !important;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Le plateau définit la hauteur du conteneur via son ratio réel.
+   ⚠️ Remplace 640/380 par la largeur/hauteur EXACTE en px
+   de ton nouveau fichier "image-Photoroom - 2026-08-06T123714.720.png" */
+.product-plank-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 640 / 380;
+}
+
+.product-plank {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 30px 34px rgba(0, 0, 0, 0.45));
+}
+
+.hero-right-gallery {
+  display: flex;
+  gap: 3%;
+  justify-content: center;
+  align-items: flex-end;
+  position: absolute;
+  z-index: 2;
+  width: 84%;
+  left: 8%;
+  bottom: 35%; /* ← SEULE valeur à ajuster à l'œil pour poser les sachets pile sur le plateau */
+}
+
+.product-stage {
+  position: relative;
+  width: 30%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+.product-stage:nth-child(2) { transform: translateY(-4%); }
+
+.hero-right-gallery img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 8px rgba(20, 10, 5, 0.35));
+  transition: transform 0.4s ease;
+  display: block;
+}
+.hero-right-gallery img:hover {
+  transform: translateY(-4%);
+}
+
+/* Ombre de contact : se fond dans le grain du bois */
+.product-shadow {
+  width: 60%;
+  height: 8%;
+  margin-top: -2%;
+  background: radial-gradient(ellipse at center, rgba(20, 10, 5, 0.55) 0%, rgba(20, 10, 5, 0) 72%);
+  filter: blur(2px);
+  mix-blend-mode: multiply;
+}
+
+@media (max-width: 640px) {
+  /* Cache plateau, ombres, sachets 1 et 3 */
+  .product-plank-wrap { display: none; }
+  .product-shadow { display: none; }
+  .product-stage:nth-child(1) { display: none; }
+  .product-stage:nth-child(3) { display: none; }
+
+  /* Galerie en flux normal, plus positionnée en absolute */
+  .hero-right-gallery {
+  position: relative;
+  bottom: auto;
+  left: auto;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  padding: 0; /* ← était 2rem 0 0 */
+}
+
+  /* Sachet centré et grand */
+  .product-stage:nth-child(2) {
+  width: 55%;
+  transform: none;
+  display: flex;
+}
+
+  .product-stage:nth-child(2) img {
+    filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.6));
+  }
+
+  .product-scene {
+    max-width: 100% !important;
+    padding: 0;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header scrolled" id="site-header">
+  <div class="container nav">
+    <a href="index.html" class="brand">
+      <img src="/img/the farme.png" alt="The Fame — Premium Meat">
+    </a>
+    <nav class="nav-links" id="nav-links">
+      <a href="index.html">Accueil</a>
+      <a href="apropos.html">À propos</a>
+      <a href="ou-nous-trouver.html">Où nous trouver</a>
+      <a href="contact.html" class="active">Contact</a>
+      <a href="ou-nous-trouver.html" class="nav-cta">Trouver un dépôt</a>
+    </nav>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <p class="section-label">Restons en contact</p>
+    <h1>Parlons de<br><em style="font-style:italic;color:var(--gold);">The Fame</em></h1>
+    <p>Une question sur nos produits, un dépôt DPS Market, ou un partenariat ? Écrivez-nous, notre équipe vous répond rapidement.</p>
+  </div>
+</section>
+
+<section class="contact-section">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info" data-reveal>
+        <p class="section-label" style="color:var(--gold-light)">Nos coordonnées</p>
+        <h3>À votre écoute</h3>
+        <p>Pour toute question sur les produits, la distribution ou un partenariat avec DPS Market.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="c-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="M4 6l8 7 8-7"/></svg>
+            </div>
+            <div>
+              <h4>Email</h4>
+              <p>contact@thefame.fr</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3-8.7A2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .3 2 .7 3a2 2 0 01-.4 2.1L8 10.3a16 16 0 006 6l1.5-1.5a2 2 0 012.1-.4c1 .3 2 .5 3 .6a2 2 0 011.7 2z"/></svg>
+            </div>
+            <div>
+              <h4>Téléphone</h4>
+              <p>Disponible via DPS Market</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <h4>Réseau</h4>
+              <p>45 dépôts DPS Market en France</p>
+            </div>
+          </div>
+        </div>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="https://dpsmarket.com/" target="_blank" rel="noopener" class="social-link" aria-label="DPS Market">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-form-wrap" data-reveal style="transition-delay:0.12s">
+        <h3>Envoyer un message</h3>
+        <p>Notre équipe vous répond dans les plus brefs délais.</p>
+        <form id="contact-form" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="nom">Nom complet</label>
+              <input type="text" id="nom" name="nom" placeholder="Votre nom" required>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="vous@exemple.fr" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="telephone">Téléphone</label>
+              <input type="tel" id="telephone" name="telephone" placeholder="06 00 00 00 00">
+            </div>
+            <div class="field">
+              <label for="sujet">Sujet</label>
+              <select id="sujet" name="sujet">
+                <option value="produit">Question produit</option>
+                <option value="distribution">Distribution / dépôt</option>
+                <option value="partenariat">Partenariat professionnel</option>
+                <option value="autre">Autre</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Votre message..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;justify-content:center;display:flex;">Envoyer le message</button>
+          <p class="form-note">En envoyant ce formulaire, vous acceptez d'être recontacté par l'équipe The Fame.</p>
+          <div class="form-success" id="form-success">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+            Merci, votre message a bien été pris en compte.
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" style="padding-top:0">
+  <div class="container">
+    <div class="cta-inner" data-reveal>
+      <div>
+        <h2>Vous préférez trouver un dépôt ?</h2>
+        <p>Découvrez le réseau DPS Market et ses 45 points de vente en France.</p>
+      </div>
+      <a href="ou-nous-trouver.html" class="btn-gold">Où nous trouver</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="/img/the farme.png" alt="The Fame">
+        <p>Viandes halal premium. La renommée du goût, la fierté du terroir.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Navigation</h5>
+        <a href="index.html">Accueil</a>
+        <a href="apropos.html">À propos</a>
+        <a href="ou-nous-trouver.html">Où nous trouver</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h5>Distribution</h5>
+        <a href="https://dpsmarket.com/" target="_blank" rel="noopener">DPS Market</a>
+        <a href="ou-nous-trouver.html">45 dépôts en France</a>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <a href="contact.html">Nous écrire</a>
+        <a href="mailto:contact@thefame.fr">contact@thefame.fr</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> The Fame — Premium Meat. Tous droits réservés.</span>
+      <span>Distribué exclusivement par DPS Market</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

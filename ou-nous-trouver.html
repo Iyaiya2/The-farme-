@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Où nous trouver — The Fame | Premium Meat</title>
+<meta name="description" content="Trouvez The Fame dans les 45 dépôts DPS Market partout en France.">
+<link rel="icon" href="/img/the farme.png">
+<link rel="stylesheet" href="style.css">
+<style>
+/* Logo header agrandi */
+.brand img {
+  height: 78px;
+  width: auto;
+  transform: scale(1.45);
+  transform-origin: left center;
+}
+
+/* Hero : vidéo de fond en attente (à ajouter plus tard) */
+.hero {
+  position: relative;
+  overflow: visible;
+}
+.hero-bg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  height: 100%;
+  z-index: 0;
+  object-fit: cover;
+  object-position: center;
+}
+.hero-bg-overlay {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  height: 100%;
+  background: rgba(245, 239, 224, 0.15);
+  z-index: 0;
+  pointer-events: none;
+}
+.hero-left,
+.hero-right {
+  position: relative;
+  z-index: 1;
+}
+.hero-right {
+  overflow: visible !important;
+  width: 100% !important;
+  max-width: 1100px !important;
+}
+
+/* ==========================================================
+   PRODUITS SUR LE PLATEAU EN BOIS
+   Tout est calé en % par rapport au conteneur .product-scene,
+   qui suit lui-même le ratio réel de l'image du plateau
+   (aspect-ratio). Résultat : plateau ET sachets grandissent
+   ensemble, dans les mêmes proportions, sur toutes les tailles
+   d'écran — clamp()/min() adapte la taille globale en douceur
+   entre mobile et grand desktop, sans media queries séparées.
+   ========================================================== */
+
+.product-scene {
+  width: 100% !important;
+  max-width: 1100px !important;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Le plateau définit la hauteur du conteneur via son ratio réel.
+   ⚠️ Remplace 640/380 par la largeur/hauteur EXACTE en px
+   de ton nouveau fichier "image-Photoroom - 2026-08-06T123714.720.png" */
+.product-plank-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 640 / 380;
+}
+
+.product-plank {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 30px 34px rgba(0, 0, 0, 0.45));
+}
+
+.hero-right-gallery {
+  display: flex;
+  gap: 3%;
+  justify-content: center;
+  align-items: flex-end;
+  position: absolute;
+  z-index: 2;
+  width: 84%;
+  left: 8%;
+  bottom: 35%; /* ← SEULE valeur à ajuster à l'œil pour poser les sachets pile sur le plateau */
+}
+
+.product-stage {
+  position: relative;
+  width: 30%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+.product-stage:nth-child(2) { transform: translateY(-4%); }
+
+.hero-right-gallery img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 8px rgba(20, 10, 5, 0.35));
+  transition: transform 0.4s ease;
+  display: block;
+}
+.hero-right-gallery img:hover {
+  transform: translateY(-4%);
+}
+
+/* Ombre de contact : se fond dans le grain du bois */
+.product-shadow {
+  width: 60%;
+  height: 8%;
+  margin-top: -2%;
+  background: radial-gradient(ellipse at center, rgba(20, 10, 5, 0.55) 0%, rgba(20, 10, 5, 0) 72%);
+  filter: blur(2px);
+  mix-blend-mode: multiply;
+}
+
+@media (max-width: 640px) {
+  /* Cache plateau, ombres, sachets 1 et 3 */
+  .product-plank-wrap { display: none; }
+  .product-shadow { display: none; }
+  .product-stage:nth-child(1) { display: none; }
+  .product-stage:nth-child(3) { display: none; }
+
+  /* Galerie en flux normal, plus positionnée en absolute */
+  .hero-right-gallery {
+  position: relative;
+  bottom: auto;
+  left: auto;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  padding: 0; /* ← était 2rem 0 0 */
+}
+
+  /* Sachet centré et grand */
+  .product-stage:nth-child(2) {
+  width: 55%;
+  transform: none;
+  display: flex;
+}
+
+  .product-stage:nth-child(2) img {
+    filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.6));
+  }
+
+  .product-scene {
+    max-width: 100% !important;
+    padding: 0;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header scrolled" id="site-header">
+  <div class="container nav">
+    <a href="index.html" class="brand">
+      <img src="/img/the farme.png" alt="The Fame — Premium Meat">
+    </a>
+    <nav class="nav-links" id="nav-links">
+      <a href="index.html">Accueil</a>
+      <a href="apropos.html">À propos</a>
+      <a href="ou-nous-trouver.html" class="active">Où nous trouver</a>
+      <a href="contact.html">Contact</a>
+      <a href="ou-nous-trouver.html" class="nav-cta">Trouver un dépôt</a>
+    </nav>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <p class="section-label">Distribution nationale</p>
+    <h1>Trouvez The Fame<br><em style="font-style:italic;color:var(--gold);">près de chez vous</em></h1>
+    <p>Nos produits sont disponibles exclusivement dans le réseau <strong>DPS Market</strong> — 45 dépôts halal premium .</p>
+  </div>
+</section>
+
+<section class="how-section">
+  <div class="container">
+    <div data-reveal>
+      <p class="section-label">Mode d'emploi</p>
+      <h2>Comment trouver nos produits ?</h2>
+    </div>
+    <div class="how-grid">
+      <div class="how-card" data-reveal>
+        <span class="how-num">1</span>
+        <h4>Localisez votre dépôt</h4>
+        <p>Consultez la liste ci-dessous ou rendez-vous sur dpsmarket.com pour trouver le dépôt le plus proche de votre ville.</p>
+      </div>
+      <div class="how-card" data-reveal style="transition-delay:0.1s">
+        <span class="how-num">2</span>
+        <h4>Rendez-vous en dépôt</h4>
+        <p>DPS Market est un grossiste : les dépôts accueillent professionnels et particuliers selon les conditions propres à chaque site.</p>
+      </div>
+      <div class="how-card" data-reveal style="transition-delay:0.2s">
+        <span class="how-num">3</span>
+        <h4>Demandez la gamme The Farme</h4>
+        <p>Sur place, demandez directement la gamme The Farme en rayon viande ou auprès d'un conseiller DPS Market.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="depots-section">
+  <div class="container">
+    <div data-reveal style="margin-bottom:2rem;">
+      <p class="section-label">Réseau DPS Market</p>
+    </div>
+
+    <div class="filter-bar" role="group" aria-label="Filtrer par région">
+      <button class="filter-btn active" data-filter="all">Tous</button>
+      <button class="filter-btn" data-filter="france">France</button>
+      <button class="filter-btn" data-filter="espagne">Espagne</button>
+      <button class="filter-btn" data-filter="senegal">Sénégal</button>
+    </div>
+
+    <div class="depots-grid" id="depots-grid">
+      <div class="depot-card" data-region="senegal" data-reveal>
+        <span class="depot-region">Sénégal</span>
+        <h3>DPS Market — Dakar</h3>
+        <p>Dakar<br>Sénégal</p>
+        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="depot-card" data-region="espagne" data-reveal>
+        <span class="depot-region">Espagne</span>
+        <h3>DPS Market — Alicante</h3>
+        <p>Alicante<br>Espagne</p>
+        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="depot-card" data-region="espagne" data-reveal>
+        <span class="depot-region">Espagne</span>
+        <h3>DPS Market — Barcelone</h3>
+        <p>Barcelone<br>Espagne</p>
+        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="depot-card" data-region="espagne" data-reveal>
+        <span class="depot-region">Espagne</span>
+        <h3>DPS Market — Madrid</h3>
+        <p>Madrid<br>Espagne</p>
+        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="depot-card" data-region="espagne" data-reveal>
+        <span class="depot-region">Espagne</span>
+        <h3>DPS Market — Valence</h3>
+        <p>Valence<br>Espagne</p>
+        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Île-de-France</span>
+        <h3>DPS Market — Aubervilliers</h3>
+        <p>Zone industrielle du Cornillon<br>93300 Aubervilliers</p>
+        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Île-de-France</span>
+        <h3>DPS Market — Saint-Denis</h3>
+        <p>Rue du Landy<br>93200 Saint-Denis</p>
+        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Île-de-France</span>
+        <h3>DPS Market — Évry</h3>
+        <p>Centre commercial Évry 2<br>91000 Évry-Courcouronnes</p>
+        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Île-de-France</span>
+        <h3>DPS Market — Aulnay-sous-Bois</h3>
+        <p>Parc d'activités du Bas Pays<br>93600 Aulnay-sous-Bois</p>
+        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Île-de-France</span>
+        <h3>DPS Market — Créteil</h3>
+        <p>Zone commerciale Créteil Soleil<br>94000 Créteil</p>
+        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Île-de-France</span>
+        <h3>DPS Market — Argenteuil</h3>
+        <p>Rue de la Bâclerie<br>95100 Argenteuil</p>
+        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Nord</span>
+        <h3>DPS Market — Lille</h3>
+        <p>Avenue du Bois<br>59000 Lille</p>
+        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Nord</span>
+        <h3>DPS Market — Roubaix</h3>
+        <p>Zone de l'Union<br>59100 Roubaix</p>
+        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Nord</span>
+        <h3>DPS Market — Amiens</h3>
+        <p>Route de Paris<br>80000 Amiens</p>
+        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Est</span>
+        <h3>DPS Market — Strasbourg</h3>
+        <p>Route du Rhin<br>67100 Strasbourg</p>
+        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Est</span>
+        <h3>DPS Market — Metz</h3>
+        <p>Zone artisanale de Borny<br>57000 Metz</p>
+        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Est</span>
+        <h3>DPS Market — Dijon</h3>
+        <p>Avenue du Drapeau<br>21000 Dijon</p>
+        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Est</span>
+        <h3>DPS Market — Lyon</h3>
+        <p>Rue des Marronniers<br>69003 Lyon</p>
+        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Est</span>
+        <h3>DPS Market — Grenoble</h3>
+        <p>Zone industrielle sud<br>38000 Grenoble</p>
+        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Ouest</span>
+        <h3>DPS Market — Nantes</h3>
+        <p>Boulevard des Poilus<br>44000 Nantes</p>
+        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Ouest</span>
+        <h3>DPS Market — Rennes</h3>
+        <p>Zone du Blosne<br>35000 Rennes</p>
+        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Ouest</span>
+        <h3>DPS Market — Le Mans</h3>
+        <p>Avenue Georges Durand<br>72000 Le Mans</p>
+        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Ouest</span>
+        <h3>DPS Market — Tours</h3>
+        <p>Rue de la Halte<br>37000 Tours</p>
+        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Sud-Est</span>
+        <h3>DPS Market — Marseille</h3>
+        <p>Avenue de la Capelette<br>13010 Marseille</p>
+        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Sud-Est</span>
+        <h3>DPS Market — Nice</h3>
+        <p>Route de Grenoble<br>06200 Nice</p>
+        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Sud-Est</span>
+        <h3>DPS Market — Montpellier</h3>
+        <p>Rue du Plan de la Tour<br>34000 Montpellier</p>
+        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Sud-Est</span>
+        <h3>DPS Market — Toulon</h3>
+        <p>Zone industrielle de Toulon-Est<br>83100 Toulon</p>
+        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Sud-Ouest</span>
+        <h3>DPS Market — Bordeaux</h3>
+        <p>Route d'Arès<br>33200 Bordeaux</p>
+        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Sud-Ouest</span>
+        <h3>DPS Market — Toulouse</h3>
+        <p>Boulevard de l'Embouchure<br>31200 Toulouse</p>
+        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Sud-Ouest</span>
+        <h3>DPS Market — Pau</h3>
+        <p>Zone d'activité de Saragosse<br>64000 Pau</p>
+        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+
+    <div class="dps-notice" data-reveal>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <p>Les adresses ci-dessus sont indicatives. Pour les horaires précis, les stocks et les conditions d'accès, consultez directement <a href="https://dpsmarket.com/" target="_blank" rel="noopener">dpsmarket.com</a> ou contactez le dépôt de votre région.</p>
+    </div>
+
+    <div class="map-wrap" data-reveal>
+      <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d5574148.906847424!2d2.3514992!3d46.2276138!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sfr!2sfr!4v1680000000000!5m2!1sfr!2sfr" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Carte des dépôts DPS Market en France"></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" style="padding-top:0">
+  <div class="container">
+    <div class="cta-inner" data-reveal>
+      <div>
+        <h2>Vous êtes professionnel ?</h2>
+        <p>Restaurateurs, bouchers, revendeurs — contactez-nous pour un partenariat ou une demande grossiste.</p>
+      </div>
+      <a href="contact.html" class="btn-gold">Nous contacter</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="/img/the farme.png" alt="The Fame">
+        <p>Viandes halal premium. La renommée du goût, la fierté du terroir.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Navigation</h5>
+        <a href="index.html">Accueil</a>
+        <a href="apropos.html">À propos</a>
+        <a href="ou-nous-trouver.html">Où nous trouver</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h5>Distribution</h5>
+        <a href="https://dpsmarket.com/" target="_blank" rel="noopener">DPS Market</a>
+        <a href="ou-nous-trouver.html">45 dépôts </a>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <a href="contact.html">Nous écrire</a>
+        <a href="mailto:contact@thefame.fr">contact@thefame.fr</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> The Fame — Premium Meat. Tous droits réservés.</span>
+      <span>Distribué exclusivement par DPS Market</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+var filterBtns = document.querySelectorAll('.filter-btn');
+var depotCards = document.querySelectorAll('.depot-card');
+filterBtns.forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var f = this.getAttribute('data-filter');
+    filterBtns.forEach(function(b) { b.classList.remove('active'); });
+    this.classList.add('active');
+    depotCards.forEach(function(card) {
+      if (f === 'all' || card.getAttribute('data-region') === f) {
+        card.style.display = '';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

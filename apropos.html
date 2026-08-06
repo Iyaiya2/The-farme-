@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>À propos — The Fame | Premium Meat</title>
+<meta name="description" content="Découvrez l'histoire et les valeurs de The Fame : viandes halal premium, qualité constante et savoir-faire boucher.">
+<link rel="icon" href="/img/the farme.png">
+<link rel="stylesheet" href="style.css">
+<style>
+/* Logo header agrandi */
+.brand img {
+  height: 78px;
+  width: auto;
+  transform: scale(1.45);
+  transform-origin: left center;
+}
+
+/* Hero : vidéo de fond en attente (à ajouter plus tard) */
+.hero {
+  position: relative;
+  overflow: visible;
+}
+.hero-bg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  height: 100%;
+  z-index: 0;
+  object-fit: cover;
+  object-position: center;
+}
+.hero-bg-overlay {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  height: 100%;
+  background: rgba(245, 239, 224, 0.15);
+  z-index: 0;
+  pointer-events: none;
+}
+.hero-left,
+.hero-right {
+  position: relative;
+  z-index: 1;
+}
+.hero-right {
+  overflow: visible !important;
+  width: 100% !important;
+  max-width: 1100px !important;
+}
+
+/* ==========================================================
+   PRODUITS SUR LE PLATEAU EN BOIS
+   Tout est calé en % par rapport au conteneur .product-scene,
+   qui suit lui-même le ratio réel de l'image du plateau
+   (aspect-ratio). Résultat : plateau ET sachets grandissent
+   ensemble, dans les mêmes proportions, sur toutes les tailles
+   d'écran — clamp()/min() adapte la taille globale en douceur
+   entre mobile et grand desktop, sans media queries séparées.
+   ========================================================== */
+
+.product-scene {
+  width: 100% !important;
+  max-width: 1100px !important;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Le plateau définit la hauteur du conteneur via son ratio réel.
+   ⚠️ Remplace 640/380 par la largeur/hauteur EXACTE en px
+   de ton nouveau fichier "image-Photoroom - 2026-08-06T123714.720.png" */
+.product-plank-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 640 / 380;
+}
+
+.product-plank {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 30px 34px rgba(0, 0, 0, 0.45));
+}
+
+.hero-right-gallery {
+  display: flex;
+  gap: 3%;
+  justify-content: center;
+  align-items: flex-end;
+  position: absolute;
+  z-index: 2;
+  width: 84%;
+  left: 8%;
+  bottom: 35%; /* ← SEULE valeur à ajuster à l'œil pour poser les sachets pile sur le plateau */
+}
+
+.product-stage {
+  position: relative;
+  width: 30%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+.product-stage:nth-child(2) { transform: translateY(-4%); }
+
+.hero-right-gallery img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 8px rgba(20, 10, 5, 0.35));
+  transition: transform 0.4s ease;
+  display: block;
+}
+.hero-right-gallery img:hover {
+  transform: translateY(-4%);
+}
+
+/* Ombre de contact : se fond dans le grain du bois */
+.product-shadow {
+  width: 60%;
+  height: 8%;
+  margin-top: -2%;
+  background: radial-gradient(ellipse at center, rgba(20, 10, 5, 0.55) 0%, rgba(20, 10, 5, 0) 72%);
+  filter: blur(2px);
+  mix-blend-mode: multiply;
+}
+
+@media (max-width: 640px) {
+  /* Cache plateau, ombres, sachets 1 et 3 */
+  .product-plank-wrap { display: none; }
+  .product-shadow { display: none; }
+  .product-stage:nth-child(1) { display: none; }
+  .product-stage:nth-child(3) { display: none; }
+
+  /* Galerie en flux normal, plus positionnée en absolute */
+  .hero-right-gallery {
+  position: relative;
+  bottom: auto;
+  left: auto;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  padding: 0; /* ← était 2rem 0 0 */
+}
+
+  /* Sachet centré et grand */
+  .product-stage:nth-child(2) {
+  width: 55%;
+  transform: none;
+  display: flex;
+}
+
+  .product-stage:nth-child(2) img {
+    filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.6));
+  }
+
+  .product-scene {
+    max-width: 100% !important;
+    padding: 0;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header scrolled" id="site-header">
+  <div class="container nav">
+    <a href="index.html" class="brand">
+      <img src="/img/the farme.png" alt="The Fame — Premium Meat">
+    </a>
+    <nav class="nav-links" id="nav-links">
+      <a href="index.html">Accueil</a>
+      <a href="apropos.html" class="active">À propos</a>
+      <a href="ou-nous-trouver.html">Où nous trouver</a>
+      <a href="contact.html">Contact</a>
+      <a href="ou-nous-trouver.html" class="nav-cta">Trouver un dépôt</a>
+    </nav>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <p class="section-label">Notre histoire</p>
+    <h1>Un nom qui porte<br><em style="font-style:italic;color:var(--gold);">sa renommée</em></h1>
+    <p>The Fame est né d'une conviction simple : une viande halal premium ne devrait jamais être un compromis, ni sur la qualité, ni sur la traçabilité.</p>
+  </div>
+</section>
+
+<section class="about-story">
+  <div class="container">
+    <div class="story-grid">
+      <div class="story-visual" data-reveal>
+        <img src="/img/the farme.png" alt="The Fame Logo">
+      </div>
+      <div class="story-text" data-reveal style="transition-delay:0.12s">
+        <p class="section-label">Notre engagement</p>
+        <h2>Du dépôt à l'assiette, la même exigence</h2>
+        <p>The Fame sélectionne des viandes halal premium pour les professionnels et les particuliers qui attendent d'un produit qu'il tienne ses promesses : une texture régulière, un goût franc, une préparation soignée.</p>
+        <p>Chaque référence est pensée pour répondre aux usages du quotidien comme aux grandes occasions, avec une exigence constante sur la qualité de la matière première et le respect de la chaîne du froid.</p>
+        <p>Aujourd'hui, la marque est diffusée exclusivement via le réseau DPS Market, grossiste alimentaire halal présent dans 45 dépôts à travers la France.</p>
+        <a href="ou-nous-trouver.html" class="btn-primary">Découvrir le réseau</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALEURS -->
+<section class="values-section" style="background:var(--white)">
+  <div class="container">
+    <div class="values-layout">
+      <div class="values-left" data-reveal>
+        <p class="section-label">Nos valeurs</p>
+        <h2>Ce qui guide chaque décision</h2>
+        <p>Quatre principes non négociables, présents dans chaque référence The Fame. Ces engagements structurent notre façon de travailler, de sélectionner et de distribuer.</p>
+      </div>
+      <div class="values-list" data-reveal style="transition-delay:0.15s">
+        <div class="value-item">
+          <div class="value-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"/></svg>
+          </div>
+          <div>
+            <h4>Certification Halal</h4>
+            <p>Un contrôle rigoureux à chaque étape, de l'abattage à la mise en rayon.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 20H7a2 2 0 01-2-2V6a2 2 0 012-2h2"/><path d="M15 4h2a2 2 0 012 2v12a2 2 0 01-2 2h-2"/><path d="M9 12h6"/><path d="M12 9v6"/></svg>
+          </div>
+          <div>
+            <h4>Traçabilité</h4>
+            <p>Une origine identifiée et suivie, du fournisseur jusqu'au dépôt.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14.5 10c-.83 0-1.5-.67-1.5-1.5v-5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5z"/><path d="M20.5 10H19V8.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/><path d="M9.5 14c.83 0 1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5S8 21.33 8 20.5v-5c0-.83.67-1.5 1.5-1.5z"/><path d="M3.5 14H5v1.5c0 .83-.67 1.5-1.5 1.5S2 16.33 2 15.5 2.67 14 3.5 14z"/><path d="M14 14.5c0-.83.67-1.5 1.5-1.5h5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5h-5c-.83 0-1.5-.67-1.5-1.5z"/><path d="M15.5 19H14v1.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5-.67-1.5-1.5-1.5z"/><path d="M10 9.5C10 8.67 9.33 8 8.5 8h-5C2.67 8 2 8.67 2 9.5S2.67 11 3.5 11h5c.83 0 1.5-.67 1.5-1.5z"/><path d="M8.5 5H10V3.5C10 2.67 9.33 2 8.5 2S7 2.67 7 3.5 7.67 5 8.5 5z"/></svg>
+          </div>
+          <div>
+            <h4>Savoir-faire</h4>
+            <p>Des méthodes de préparation maîtrisées pour une texture constante à chaque commande.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 3"/></svg>
+          </div>
+          <div>
+            <h4>Fraîcheur</h4>
+            <p>Une chaîne du froid respectée, sans rupture, jusqu'au point de vente.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section">
+  <div class="container">
+    <div class="process-header" data-reveal>
+      <p class="section-label" style="justify-content:center;">Notre parcours</p>
+      <h2>De la sélection à la distribution</h2>
+      <p>Un process rigoureux qui garantit la même qualité à chaque lot, sans exception.</p>
+    </div>
+    <div class="process-steps">
+      <div class="process-step" data-reveal>
+        <div class="step-num">01</div>
+        <h4>Sélection des viandes</h4>
+        <p>Choix rigoureux des origines et des morceaux selon un cahier des charges strict.</p>
+      </div>
+      <div class="process-step" data-reveal style="transition-delay:0.1s">
+        <div class="step-num">02</div>
+        <h4>Préparation &amp; contrôle</h4>
+        <p>Découpe, préparation et vérification qualité à chaque étape de production.</p>
+      </div>
+      <div class="process-step" data-reveal style="transition-delay:0.2s">
+        <div class="step-num">03</div>
+        <h4>Chaîne du froid</h4>
+        <p>Conditionnement et transport sous température dirigée jusqu'aux dépôts.</p>
+      </div>
+      <div class="process-step" data-reveal style="transition-delay:0.3s">
+        <div class="step-num">04</div>
+        <h4>Distribution nationale</h4>
+        <p>Mise à disposition dans les 45 dépôts du réseau DPS Market, partout en France.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-inner" data-reveal>
+      <div>
+        <h2>Envie de goûter The Fame ?</h2>
+        <p>Retrouvez toute la gamme dans le dépôt DPS Market le plus proche de chez vous.</p>
+      </div>
+      <a href="ou-nous-trouver.html" class="btn-gold">Trouver un dépôt</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="/img/the farme.png" alt="The Fame">
+        <p>Viandes halal premium. La renommée du goût, la fierté du terroir.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Navigation</h5>
+        <a href="index.html">Accueil</a>
+        <a href="apropos.html">À propos</a>
+        <a href="ou-nous-trouver.html">Où nous trouver</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h5>Distribution</h5>
+        <a href="https://dpsmarket.com/" target="_blank" rel="noopener">DPS Market</a>
+        <a href="ou-nous-trouver.html">45 dépôts en France</a>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <a href="contact.html">Nous écrire</a>
+        <a href="mailto:contact@thefame.fr">contact@thefame.fr</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> The Fame — Premium Meat. Tous droits réservés.</span>
+      <span>Distribué exclusivement par DPS Market</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

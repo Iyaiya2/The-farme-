@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<!-- VERSION-CHECK: v6-1100px-important -->
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Fame — Premium Meat | Viandes halal premium</title>
+<meta name="description" content="The Fame, viandes halal premium. Qualité, savoir-faire et fraîcheur, disponibles dans les 45 dépôts DPS Market.">
+<link rel="icon" href="/img/the farme.png">
+<link rel="stylesheet" href="style.css">
+<style>
+/* Logo header agrandi */
+.brand img {
+  height: 78px;
+  width: auto;
+  transform: scale(1.45);
+  transform-origin: left center;
+}
+
+/* Hero : vidéo de fond en attente (à ajouter plus tard) */
+.hero {
+  position: relative;
+  overflow: visible;
+}
+.hero-bg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  height: 100%;
+  z-index: 0;
+  object-fit: cover;
+  object-position: center;
+}
+.hero-bg-overlay {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  height: 100%;
+  background: rgba(245, 239, 224, 0.15);
+  z-index: 0;
+  pointer-events: none;
+}
+.hero-left,
+.hero-right {
+  position: relative;
+  z-index: 1;
+}
+.hero-right {
+  overflow: visible !important;
+  width: 100% !important;
+  max-width: 1100px !important;
+}
+
+/* ==========================================================
+   PRODUITS SUR LE PLATEAU EN BOIS
+   Tout est calé en % par rapport au conteneur .product-scene,
+   qui suit lui-même le ratio réel de l'image du plateau
+   (aspect-ratio). Résultat : plateau ET sachets grandissent
+   ensemble, dans les mêmes proportions, sur toutes les tailles
+   d'écran — clamp()/min() adapte la taille globale en douceur
+   entre mobile et grand desktop, sans media queries séparées.
+   ========================================================== */
+
+.product-scene {
+  width: 100% !important;
+  max-width: 1100px !important;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Le plateau définit la hauteur du conteneur via son ratio réel.
+   ⚠️ Remplace 640/380 par la largeur/hauteur EXACTE en px
+   de ton nouveau fichier "image-Photoroom - 2026-08-06T123714.720.png" */
+.product-plank-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 640 / 380;
+}
+
+.product-plank {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 30px 34px rgba(0, 0, 0, 0.45));
+}
+
+.hero-right-gallery {
+  display: flex;
+  gap: 3%;
+  justify-content: center;
+  align-items: flex-end;
+  position: absolute;
+  z-index: 2;
+  width: 84%;
+  left: 8%;
+  bottom: 35%; /* ← SEULE valeur à ajuster à l'œil pour poser les sachets pile sur le plateau */
+}
+
+.product-stage {
+  position: relative;
+  width: 30%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+.product-stage:nth-child(2) { transform: translateY(-4%); }
+
+.hero-right-gallery img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 8px rgba(20, 10, 5, 0.35));
+  transition: transform 0.4s ease;
+  display: block;
+}
+.hero-right-gallery img:hover {
+  transform: translateY(-4%);
+}
+
+/* Ombre de contact : se fond dans le grain du bois */
+.product-shadow {
+  width: 60%;
+  height: 8%;
+  margin-top: -2%;
+  background: radial-gradient(ellipse at center, rgba(20, 10, 5, 0.55) 0%, rgba(20, 10, 5, 0) 72%);
+  filter: blur(2px);
+  mix-blend-mode: multiply;
+}
+
+@media (max-width: 640px) {
+  /* Cache plateau, ombres, sachets 1 et 3 */
+  .product-plank-wrap { display: none; }
+  .product-shadow { display: none; }
+  .product-stage:nth-child(1) { display: none; }
+  .product-stage:nth-child(3) { display: none; }
+
+  /* Galerie en flux normal, plus positionnée en absolute */
+  .hero-right-gallery {
+  position: relative;
+  bottom: auto;
+  left: auto;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  padding: 0; /* ← était 2rem 0 0 */
+}
+
+  /* Sachet centré et grand */
+  .product-stage:nth-child(2) {
+  width: 55%;
+  transform: none;
+  display: flex;
+}
+
+  .product-stage:nth-child(2) img {
+    filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.6));
+  }
+
+  .product-scene {
+    max-width: 100% !important;
+    padding: 0;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header" id="site-header">
+  <div class="container nav">
+    <a href="index.html" class="brand">
+      <img src="/img/the farme.png" alt="The Fame — Premium Meat">
+    </a>
+    <nav class="nav-links" id="nav-links">
+      <a href="index.html" class="active">Accueil</a>
+      <a href="apropos.html">À propos</a>
+      <a href="ou-nous-trouver.html">Où nous trouver</a>
+      <a href="contact.html">Contact</a>
+      <a href="ou-nous-trouver.html" class="nav-cta">Trouver un dépôt</a>
+    </nav>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <video class="hero-bg" autoplay muted loop playsinline>
+    <source src="/img/Video Project.mp4" type="video/mp4">
+  </video>
+  <div class="hero-bg-overlay"></div>
+  <div class="container hero-left">
+    <p class="hero-label">Viandes halal premium</p>
+    <h1>Une viande<br>digne de son<br><em>nom</em></h1>
+    <p class="hero-desc">The Fame sélectionne et prépare des viandes halal premium pensées pour les tables qui ne transigent pas sur la qualité.</p>
+    <div class="hero-actions">
+      <a href="ou-nous-trouver.html" class="btn-primary">Trouver un dépôt</a>
+      <a href="apropos.html" class="btn-outline">Notre histoire</a>
+    </div>
+    <div class="hero-badge">
+      <span class="dot"></span>
+      100 % Halal certifié — 45 dépôts DPS Market
+    </div>
+  </div>
+  <div class="hero-right">
+    <!-- Produits posés sur le plateau en bois -->
+    <div class="product-scene">
+      <div class="hero-right-gallery">
+        <div class="product-stage">
+          <img src="/img/lamelles de kebab.webp" alt="Sachet The Fame 1" loading="lazy">
+          <div class="product-shadow"></div>
+        </div>
+        <div class="product-stage">
+          <img src="/img/crispy tenders epicer.png" alt="Sachet The Fame 2" loading="lazy">
+          <div class="product-shadow"></div>
+        </div>
+        <div class="product-stage">
+          <img src="/img/tenders epicer.png" alt="Sachet The Fame 3" loading="lazy">
+          <div class="product-shadow"></div>
+        </div>
+      </div>
+      <div class="product-plank-wrap">
+        <img src="/img/image-Photoroom - 2026-08-06T123714.720.png" alt="Plateau en bois" class="product-plank">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track" id="marquee">
+    <span>Halal certifié</span><span class="sep">✦</span>
+    <span>Qualité premium</span><span class="sep">✦</span>
+    <span>Chaîne du froid maîtrisée</span><span class="sep">✦</span>
+    <span>Plus de 40 dépôts</span><span class="sep">✦</span>
+    <span>Savoir-faire boucher</span><span class="sep">✦</span>
+    <span>DPS Market</span><span class="sep">✦</span>
+    <span>Traçabilité garantie</span><span class="sep">✦</span>
+    <span>Sélection rigoureuse</span><span class="sep">✦</span>
+  </div>
+</div>
+
+<!-- PRODUITS -->
+<section class="products-section" id="produits">
+  <div class="container">
+    <div class="products-header" data-reveal>
+      <div>
+        <p class="section-label">Notre gamme</p>
+        <h2>Des produits pensés pour l'exigence</h2>
+      </div>
+      <p>Chaque référence The Fame est sélectionnée pour sa régularité, sa tenue à la cuisson et la constance de son goût.</p>
+    </div>
+    <div class="products-grid">
+      <article class="product-card" data-reveal>
+  <div class="product-card-media">
+    <img src="/img/tenders epicer.png" alt="Tenders Épicé The Fame" loading="lazy">
+  </div>
+  <div class="product-card-body">
+    <span class="product-tag">Saveur Épicée</span>
+    <h3>Tenders Épicé</h3>
+    <p>Des tenders de poulet tendres et généreusement assaisonnés, enrobés d'une panure croustillante pour une dégustation pleine de caractère.</p>
+  </div>
+  <div class="product-card-arrow">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M5 12h14M12 5l7 7-7 7"/>
+    </svg>
+  </div>
+</article>
+
+<article class="product-card" data-reveal style="transition-delay:0.1s">
+  <div class="product-card-media">
+    <img src="/img/lamelles de kebab.webp" alt="Lamelles de Kebab The Fame" loading="lazy">
+  </div>
+  <div class="product-card-body">
+    <span class="product-tag">Prêt à Servir</span>
+    <h3>Lamelles de Kebab</h3>
+    <p>Des lamelles de poulet soigneusement préparées, idéales pour les kebabs, tacos, sandwiches ou assiettes gourmandes.</p>
+  </div>
+  <div class="product-card-arrow">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M5 12h14M12 5l7 7-7 7"/>
+    </svg>
+  </div>
+</article>
+
+<article class="product-card" data-reveal style="transition-delay:0.2s">
+  <div class="product-card-media">
+    <img src="/img/crispy tenders epicer.png" alt="Crispy Tenders Spicy The Fame" loading="lazy">
+  </div>
+  <div class="product-card-body">
+    <span class="product-tag">Extra Croustillant</span>
+    <h3>Crispy Tenders Spicy</h3>
+    <p>Une panure ultra croustillante associée à une touche d'épices pour offrir une texture irrésistible et un goût intense.</p>
+  </div>
+  <div class="product-card-arrow">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M5 12h14M12 5l7 7-7 7"/>
+    </svg>
+  </div>
+</article>
+ <!-- Émincé de Poulet Tikka -->
+<article class="product-card" data-reveal>
+  <div class="product-card-media">
+    <img src="/img/emincee de poulet tchika.webp" alt="Émincé de Poulet Tikka The Fame" loading="lazy">
+  </div>
+  <div class="product-card-body">
+    <span class="product-tag">Saveurs Indiennes</span>
+    <h3>Émincé de Poulet Tikka</h3>
+    <p>De tendres morceaux de poulet marinés aux épices Tikka, prêts à être cuisinés pour des plats riches en saveurs et en authenticité.</p>
+  </div>
+  <div class="product-card-arrow">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M5 12h14M12 5l7 7-7 7"/>
+    </svg>
+  </div>
+</article>
+
+<!-- Escalope Épicée -->
+<article class="product-card" data-reveal style="transition-delay:0.1s">
+  <div class="product-card-media">
+    <img src="/img/escalope épicer.webp" alt="Escalope Épicée The Fame" loading="lazy">
+  </div>
+  <div class="product-card-body">
+    <span class="product-tag">Saveurs intenses</span>
+    <h3>Escalope Épicée</h3>
+    <p>Une escalope généreusement assaisonnée avec un mélange d'épices équilibré pour une dégustation pleine de caractère.</p>
+  </div>
+  <div class="product-card-arrow">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M5 12h14M12 5l7 7-7 7"/>
+    </svg>
+  </div>
+</article>
+
+<!-- Escalope Nature -->
+<article class="product-card" data-reveal style="transition-delay:0.2s">
+  <div class="product-card-media">
+    <img src="/img/escalope nature.webp" alt="Escalope Nature The Fame" loading="lazy">
+  </div>
+  <div class="product-card-body">
+    <span class="product-tag">Authenticité</span>
+    <h3>Escalope Nature</h3>
+    <p>Une viande tendre et savoureuse, idéale pour toutes vos préparations culinaires, des recettes traditionnelles aux créations modernes.</p>
+  </div>
+  <div class="product-card-arrow">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M5 12h14M12 5l7 7-7 7"/>
+    </svg>
+  </div>
+</article>
+
+<!-- Nuggets -->
+<article class="product-card" data-reveal>
+  <div class="product-card-media">
+    <img src="/img/nuggets.webp" alt="Nuggets The Fame" loading="lazy">
+  </div>
+  <div class="product-card-body">
+    <span class="product-tag">Croustillant</span>
+    <h3>Nuggets de Poulet</h3>
+    <p>Des nuggets dorés et croustillants à l'extérieur, moelleux à l'intérieur, appréciés aussi bien par les professionnels que les familles.</p>
+  </div>
+  <div class="product-card-arrow">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M5 12h14M12 5l7 7-7 7"/>
+    </svg>
+  </div>
+</article>
+
+<!-- Tenders Crispy -->
+<article class="product-card" data-reveal style="transition-delay:0.1s">
+  <div class="product-card-media">
+    <img src="/img/tenders crispy.webp" alt="Tenders Crispy The Fame" loading="lazy">
+  </div>
+  <div class="product-card-body">
+    <span class="product-tag">Texture Premium</span>
+    <h3>Tenders Crispy</h3>
+    <p>Une panure extra croustillante associée à un filet de poulet tendre pour une expérience gourmande à chaque bouchée.</p>
+  </div>
+  <div class="product-card-arrow">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M5 12h14M12 5l7 7-7 7"/>
+    </svg>
+  </div>
+</article>
+
+<!-- Tranche Rôti -->
+<article class="product-card" data-reveal style="transition-delay:0.2s">
+  <div class="product-card-media">
+    <img src="/img/tranche roti.webp" alt="Tranche de Rôti The Fame" loading="lazy">
+  </div>
+  <div class="product-card-body">
+    <span class="product-tag">Qualité Artisanale</span>
+    <h3>Tranche de Rôti</h3>
+    <p>Des tranches de rôti soigneusement préparées, idéales pour les sandwiches, buffets, plateaux ou une restauration de qualité.</p>
+  </div>
+  <div class="product-card-arrow">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M5 12h14M12 5l7 7-7 7"/>
+    </svg>
+  </div>
+</article>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-intro" data-reveal>
+      <h2>La rigueur derrière chaque étiquette</h2>
+      <p>Des chiffres qui reflètent un engagement concret sur la qualité et la distribution.</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-item" data-reveal>
+        <span class="stat-num"><span data-count="45">0</span></span>
+        <span class="stat-label">Dépôts DPS Market</span>
+      </div>
+      <div class="stat-item" data-reveal style="transition-delay:0.1s">
+        <span class="stat-num">100<sup>%</sup></span>
+        <span class="stat-label">Halal certifié Achahada </span>
+      </div>
+      <div class="stat-item" data-reveal style="transition-delay:0.2s">
+        <span class="stat-num">−18<sup>°C</sup></span>
+        <span class="stat-label">Chaîne du froid</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALEURS -->
+<section class="values-section">
+  <div class="container">
+    <div class="values-layout">
+      <div class="values-left" data-reveal>
+        <p class="section-label">Pourquoi The Fame</p>
+        <h2>La qualité n'est pas une option, c'est notre standard</h2>
+        <p>Chaque décision chez The Fame part d'un même principe : refuser le compromis entre exigence halal et qualité premium. De l'abattage au dépôt, chaque étape est pensée pour garantir un produit irréprochable.</p>
+        <a href="apropos.html" class="btn-primary">Notre histoire</a>
+      </div>
+      <div class="values-list" data-reveal style="transition-delay:0.15s">
+        <div class="value-item">
+          <div class="value-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"/></svg>
+          </div>
+          <div>
+            <h4>Certification Halal</h4>
+            <p>Un contrôle rigoureux à chaque étape, de l'abattage à la mise en rayon.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div>
+            <h4>Qualité constante</h4>
+            <p>Des cahiers des charges stricts pour un goût et une texture reproductibles.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 3"/></svg>
+          </div>
+          <div>
+            <h4>Fraîcheur maîtrisée</h4>
+            <p>Chaîne du froid respectée du dépôt jusqu'au point de vente.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 11l9-7 9 7"/><path d="M5 10v9h14v-9"/></svg>
+          </div>
+          <div>
+            <h4>Réseau national</h4>
+            <p>Diffusion exclusive via DPS Market — 45 dépôts.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section">
+  <div class="container">
+    <div class="process-header" data-reveal>
+      <p class="section-label" style="justify-content:center;">De la sélection à l'assiette</p>
+      <h2>Un processus sans compromis</h2>
+      <p>Chaque référence The Fame suit un parcours précis, du choix de la matière première jusqu'à la distribution nationale.</p>
+    </div>
+    <div class="process-steps">
+      <div class="process-step" data-reveal>
+        <div class="step-num">01</div>
+        <h4>Sélection des viandes</h4>
+        <p>Choix rigoureux des origines selon un cahier des charges strict.</p>
+      </div>
+      <div class="process-step" data-reveal style="transition-delay:0.1s">
+        <div class="step-num">02</div>
+        <h4>Préparation &amp; contrôle</h4>
+        <p>Découpe, préparation et vérification qualité à chaque étape.</p>
+      </div>
+      <div class="process-step" data-reveal style="transition-delay:0.2s">
+        <div class="step-num">03</div>
+        <h4>Chaîne du froid</h4>
+        <p>Conditionnement et transport sous température dirigée.</p>
+      </div>
+      <div class="process-step" data-reveal style="transition-delay:0.3s">
+        <div class="step-num">04</div>
+        <h4>Distribution nationale</h4>
+        <p>Mise à disposition dans les 45 dépôts DPS Market.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-inner" data-reveal>
+      <div>
+        <h2>Trouvez The Fame près de chez vous</h2>
+        <p>Nos produits sont distribués exclusivement dans le réseau DPS Market, sur toute la France métropolitaine.</p>
+      </div>
+      <a href="ou-nous-trouver.html" class="btn-gold">Voir les dépôts</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="the farme.png" alt="The Fame">
+        <p>Viandes halal premium. La renommée du goût, la fierté du terroir.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Navigation</h5>
+        <a href="index.html">Accueil</a>
+        <a href="apropos.html">À propos</a>
+        <a href="ou-nous-trouver.html">Où nous trouver</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h5>Distribution</h5>
+        <a href="https://dpsmarket.com/" target="_blank" rel="noopener">DPS Market</a>
+        <a href="ou-nous-trouver.html">45 dépôts </a>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <a href="contact.html">Nous écrire</a>
+        <a href="mailto:contact@thefame.fr">contact@thefame.fr</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> The Fame — Premium Meat. Tous droits réservés.</span>
+      <span>Distribué exclusivement par DPS Market</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
