@@ -17,15 +17,13 @@
   transform-origin: left center;
 }
 
-/* Hero : vidéo de fond en attente (à ajouter plus tard) */
 .hero {
   position: relative;
   overflow: visible;
 }
 .hero-bg {
   position: absolute;
-  top: 0;
-  bottom: 0;
+  top: 0; bottom: 0;
   left: 50%;
   width: 100vw;
   margin-left: -50vw;
@@ -36,8 +34,7 @@
 }
 .hero-bg-overlay {
   position: absolute;
-  top: 0;
-  bottom: 0;
+  top: 0; bottom: 0;
   left: 50%;
   width: 100vw;
   margin-left: -50vw;
@@ -57,16 +54,6 @@
   max-width: 1100px !important;
 }
 
-/* ==========================================================
-   PRODUITS SUR LE PLATEAU EN BOIS
-   Tout est calé en % par rapport au conteneur .product-scene,
-   qui suit lui-même le ratio réel de l'image du plateau
-   (aspect-ratio). Résultat : plateau ET sachets grandissent
-   ensemble, dans les mêmes proportions, sur toutes les tailles
-   d'écran — clamp()/min() adapte la taille globale en douceur
-   entre mobile et grand desktop, sans media queries séparées.
-   ========================================================== */
-
 .product-scene {
   width: 100% !important;
   max-width: 1100px !important;
@@ -74,9 +61,6 @@
   position: relative;
 }
 
-/* Le plateau définit la hauteur du conteneur via son ratio réel.
-   ⚠️ Remplace 640/380 par la largeur/hauteur EXACTE en px
-   de ton nouveau fichier "image-Photoroom - 2026-08-06T123714.720.png" */
 .product-plank-wrap {
   position: relative;
   width: 100%;
@@ -100,7 +84,7 @@
   z-index: 2;
   width: 84%;
   left: 8%;
-  bottom: 35%; /* ← SEULE valeur à ajuster à l'œil pour poser les sachets pile sur le plateau */
+  bottom: 35%;
 }
 
 .product-stage {
@@ -121,11 +105,8 @@
   transition: transform 0.4s ease;
   display: block;
 }
-.hero-right-gallery img:hover {
-  transform: translateY(-4%);
-}
+.hero-right-gallery img:hover { transform: translateY(-4%); }
 
-/* Ombre de contact : se fond dans le grain du bois */
 .product-shadow {
   width: 60%;
   height: 8%;
@@ -136,34 +117,27 @@
 }
 
 @media (max-width: 640px) {
-  /* Cache plateau, ombres, sachets 1 et 3 */
   .product-plank-wrap { display: none; }
   .product-shadow { display: none; }
   .product-stage:nth-child(1) { display: none; }
   .product-stage:nth-child(3) { display: none; }
-
-  /* Galerie en flux normal, plus positionnée en absolute */
   .hero-right-gallery {
-  position: relative;
-  bottom: auto;
-  left: auto;
-  width: 100%;
-  justify-content: center;
-  align-items: center;
-  padding: 0; /* ← était 2rem 0 0 */
-}
-
-  /* Sachet centré et grand */
+    position: relative;
+    bottom: auto;
+    left: auto;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+  }
   .product-stage:nth-child(2) {
-  width: 55%;
-  transform: none;
-  display: flex;
-}
-
+    width: 55%;
+    transform: none;
+    display: flex;
+  }
   .product-stage:nth-child(2) img {
     filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.6));
   }
-
   .product-scene {
     max-width: 100% !important;
     padding: 0;
@@ -171,19 +145,21 @@
 }
 
 /* ==========================================================
-   CARTE "PLUS DE PRODUITS" — clôt la grille produits
+   CARTE "ET BIEN PLUS ENCORE" — petite, discrète, dans le flux
    ========================================================== */
 .product-more-card {
   background: transparent;
   border: 1.5px dashed var(--line-gold);
-  border-radius: 24px;
+  border-radius: 18px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 2.4rem 1.8rem;
-  min-height: 180px;
+  padding: 1.4rem 1rem;
+  /* Hauteur contrainte pour qu'elle s'insère proprement dans la grille */
+  min-height: 0;
+  height: 100%;
   transition: border-color 0.3s var(--ease), background 0.3s var(--ease), transform 0.3s var(--ease);
 }
 .product-more-card:hover {
@@ -192,36 +168,43 @@
   transform: translateY(-4px);
 }
 .product-more-icon {
-  width: 42px;
-  height: 42px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   background: var(--cream-alt);
   color: var(--gold);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 1rem;
+  margin-bottom: 0.65rem;
+  flex-shrink: 0;
   transition: background 0.3s, color 0.3s;
 }
 .product-more-card:hover .product-more-icon {
   background: var(--brown);
   color: var(--gold-light);
 }
-.product-more-icon svg { width: 18px; height: 18px; }
+.product-more-icon svg { width: 14px; height: 14px; }
 .product-more-card h4 {
   font-family: var(--font-body);
-  font-size: 0.82rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--brown);
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.3rem;
 }
 .product-more-card p {
-  font-size: 0.8rem;
+  font-size: 0.74rem;
   color: var(--brown-soft);
-  line-height: 1.55;
-  max-width: 26ch;
+  line-height: 1.5;
+  max-width: 22ch;
+}
+
+/* La carte occupe exactement 1 cellule de grille — même taille que les autres */
+.products-grid .product-more-card {
+  /* Pas de span spécial : elle prend 1 colonne comme les product-card */
+  align-self: stretch;
 }
 </style>
 </head>
@@ -265,7 +248,6 @@
     </div>
   </div>
   <div class="hero-right">
-    <!-- Produits posés sur le plateau en bois -->
     <div class="product-scene">
       <div class="hero-right-gallery">
         <div class="product-stage">
@@ -313,163 +295,115 @@
       <p>Chaque référence The Fame est sélectionnée pour sa régularité, sa tenue à la cuisson et la constance de son goût.</p>
     </div>
     <div class="products-grid">
+
       <article class="product-card" data-reveal>
-  <div class="product-card-media">
-    <img src="/img/tenders epicer.png" alt="Tenders Épicé The Fame" loading="lazy">
-  </div>
-  <div class="product-card-body">
-    <span class="product-tag">Saveur Épicée</span>
-    <h3>Tenders Épicé</h3>
-    <p>Des tenders de poulet tendres et généreusement assaisonnés, enrobés d'une panure croustillante pour une dégustation pleine de caractère.</p>
-  </div>
-  <div class="product-card-arrow">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M5 12h14M12 5l7 7-7 7"/>
-    </svg>
-  </div>
-</article>
+        <div class="product-card-media">
+          <img src="/img/tenders epicer.png" alt="Tenders Épicé The Fame" loading="lazy">
+        </div>
+        <div class="product-card-body">
+          <span class="product-tag">Saveur Épicée</span>
+          <h3>Tenders Épicé</h3>
+          <p>Des tenders de poulet tendres et généreusement assaisonnés, enrobés d'une panure croustillante pour une dégustation pleine de caractère.</p>
+        </div>
+      </article>
 
-<article class="product-card" data-reveal style="transition-delay:0.1s">
-  <div class="product-card-media">
-    <img src="/img/lamelles de kebab.webp" alt="Lamelles de Kebab The Fame" loading="lazy">
-  </div>
-  <div class="product-card-body">
-    <span class="product-tag">Prêt à Servir</span>
-    <h3>Lamelles de Kebab</h3>
-    <p>Des lamelles de poulet soigneusement préparées, idéales pour les kebabs, tacos, sandwiches ou assiettes gourmandes.</p>
-  </div>
-  <div class="product-card-arrow">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M5 12h14M12 5l7 7-7 7"/>
-    </svg>
-  </div>
-</article>
+      <article class="product-card" data-reveal style="transition-delay:0.1s">
+        <div class="product-card-media">
+          <img src="/img/lamelles de kebab.webp" alt="Lamelles de Kebab The Fame" loading="lazy">
+        </div>
+        <div class="product-card-body">
+          <span class="product-tag">Prêt à Servir</span>
+          <h3>Lamelles de Kebab</h3>
+          <p>Des lamelles de poulet soigneusement préparées, idéales pour les kebabs, tacos, sandwiches ou assiettes gourmandes.</p>
+        </div>
+      </article>
 
-<article class="product-card" data-reveal style="transition-delay:0.2s">
-  <div class="product-card-media">
-    <img src="/img/crispy tenders epicer.png" alt="Crispy Tenders Spicy The Fame" loading="lazy">
-  </div>
-  <div class="product-card-body">
-    <span class="product-tag">Extra Croustillant</span>
-    <h3>Crispy Tenders Spicy</h3>
-    <p>Une panure ultra croustillante associée à une touche d'épices pour offrir une texture irrésistible et un goût intense.</p>
-  </div>
-  <div class="product-card-arrow">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M5 12h14M12 5l7 7-7 7"/>
-    </svg>
-  </div>
-</article>
- <!-- Émincé de Poulet Tikka -->
-<article class="product-card" data-reveal>
-  <div class="product-card-media">
-    <img src="/img/emincee de poulet tchika.webp" alt="Émincé de Poulet Tikka The Fame" loading="lazy">
-  </div>
-  <div class="product-card-body">
-    <span class="product-tag">Saveurs Indiennes</span>
-    <h3>Émincé de Poulet Tikka</h3>
-    <p>De tendres morceaux de poulet marinés aux épices Tikka, prêts à être cuisinés pour des plats riches en saveurs et en authenticité.</p>
-  </div>
-  <div class="product-card-arrow">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M5 12h14M12 5l7 7-7 7"/>
-    </svg>
-  </div>
-</article>
+      <article class="product-card" data-reveal style="transition-delay:0.2s">
+        <div class="product-card-media">
+          <img src="/img/crispy tenders epicer.png" alt="Crispy Tenders Spicy The Fame" loading="lazy">
+        </div>
+        <div class="product-card-body">
+          <span class="product-tag">Extra Croustillant</span>
+          <h3>Crispy Tenders Spicy</h3>
+          <p>Une panure ultra croustillante associée à une touche d'épices pour offrir une texture irrésistible et un goût intense.</p>
+        </div>
+      </article>
 
-<!-- Escalope Épicée -->
-<article class="product-card" data-reveal style="transition-delay:0.1s">
-  <div class="product-card-media">
-    <img src="/img/escalope épicer.webp" alt="Escalope Épicée The Fame" loading="lazy">
-  </div>
-  <div class="product-card-body">
-    <span class="product-tag">Saveurs intenses</span>
-    <h3>Escalope Épicée</h3>
-    <p>Une escalope généreusement assaisonnée avec un mélange d'épices équilibré pour une dégustation pleine de caractère.</p>
-  </div>
-  <div class="product-card-arrow">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M5 12h14M12 5l7 7-7 7"/>
-    </svg>
-  </div>
-</article>
+      <article class="product-card" data-reveal>
+        <div class="product-card-media">
+          <img src="/img/emincee de poulet tchika.webp" alt="Émincé de Poulet Tikka The Fame" loading="lazy">
+        </div>
+        <div class="product-card-body">
+          <span class="product-tag">Saveurs Indiennes</span>
+          <h3>Émincé de Poulet Tikka</h3>
+          <p>De tendres morceaux de poulet marinés aux épices Tikka, prêts à être cuisinés pour des plats riches en saveurs et en authenticité.</p>
+        </div>
+      </article>
 
-<!-- Escalope Nature -->
-<article class="product-card" data-reveal style="transition-delay:0.2s">
-  <div class="product-card-media">
-    <img src="/img/escalope nature.webp" alt="Escalope Nature The Fame" loading="lazy">
-  </div>
-  <div class="product-card-body">
-    <span class="product-tag">Authenticité</span>
-    <h3>Escalope Nature</h3>
-    <p>Une viande tendre et savoureuse, idéale pour toutes vos préparations culinaires, des recettes traditionnelles aux créations modernes.</p>
-  </div>
-  <div class="product-card-arrow">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M5 12h14M12 5l7 7-7 7"/>
-    </svg>
-  </div>
-</article>
+      <article class="product-card" data-reveal style="transition-delay:0.1s">
+        <div class="product-card-media">
+          <img src="/img/escalope épicer.webp" alt="Escalope Épicée The Fame" loading="lazy">
+        </div>
+        <div class="product-card-body">
+          <span class="product-tag">Saveurs intenses</span>
+          <h3>Escalope Épicée</h3>
+          <p>Une escalope généreusement assaisonnée avec un mélange d'épices équilibré pour une dégustation pleine de caractère.</p>
+        </div>
+      </article>
 
-<!-- Nuggets -->
-<article class="product-card" data-reveal>
-  <div class="product-card-media">
-    <img src="/img/nuggets.webp" alt="Nuggets The Fame" loading="lazy">
-  </div>
-  <div class="product-card-body">
-    <span class="product-tag">Croustillant</span>
-    <h3>Nuggets</h3>
-    <p>Des nuggets dorés et croustillants à l'extérieur, moelleux à l'intérieur, appréciés aussi bien par les professionnels que les familles.</p>
-  </div>
-  <div class="product-card-arrow">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M5 12h14M12 5l7 7-7 7"/>
-    </svg>
-  </div>
-</article>
+      <article class="product-card" data-reveal style="transition-delay:0.2s">
+        <div class="product-card-media">
+          <img src="/img/escalope nature.webp" alt="Escalope Nature The Fame" loading="lazy">
+        </div>
+        <div class="product-card-body">
+          <span class="product-tag">Authenticité</span>
+          <h3>Escalope Nature</h3>
+          <p>Une viande tendre et savoureuse, idéale pour toutes vos préparations culinaires, des recettes traditionnelles aux créations modernes.</p>
+        </div>
+      </article>
 
-<!-- Tenders Crispy -->
-<article class="product-card" data-reveal style="transition-delay:0.1s">
-  <div class="product-card-media">
-    <img src="/img/tenders crispy.webp" alt="Tenders Crispy The Fame" loading="lazy">
-  </div>
-  <div class="product-card-body">
-    <span class="product-tag">Texture Premium</span>
-    <h3>Tenders Crispy</h3>
-    <p>Une panure extra croustillante associée à un filet de poulet tendre pour une expérience gourmande à chaque bouchée.</p>
-  </div>
-  <div class="product-card-arrow">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M5 12h14M12 5l7 7-7 7"/>
-    </svg>
-  </div>
-</article>
+      <article class="product-card" data-reveal>
+        <div class="product-card-media">
+          <img src="/img/nuggets.webp" alt="Nuggets The Fame" loading="lazy">
+        </div>
+        <div class="product-card-body">
+          <span class="product-tag">Croustillant</span>
+          <h3>Nuggets</h3>
+          <p>Des nuggets dorés et croustillants à l'extérieur, moelleux à l'intérieur, appréciés aussi bien par les professionnels que les familles.</p>
+        </div>
+      </article>
 
-<!-- Tranche Rôti -->
-<article class="product-card" data-reveal style="transition-delay:0.2s">
-  <div class="product-card-media">
-    <img src="/img/tranche roti.webp" alt="Tranche de Rôti The Fame" loading="lazy">
-  </div>
-  <div class="product-card-body">
-    <span class="product-tag">Qualité Artisanale</span>
-    <h3>Tranche Rôti</h3>
-    <p>Des tranches de rôti soigneusement préparées, idéales pour les sandwiches, buffets, plateaux ou une restauration de qualité.</p>
-  </div>
-  <div class="product-card-arrow">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M5 12h14M12 5l7 7-7 7"/>
-    </svg>
-  </div>
-</article>
+      <article class="product-card" data-reveal style="transition-delay:0.1s">
+        <div class="product-card-media">
+          <img src="/img/tenders crispy.webp" alt="Tenders Crispy The Fame" loading="lazy">
+        </div>
+        <div class="product-card-body">
+          <span class="product-tag">Texture Premium</span>
+          <h3>Tenders Crispy</h3>
+          <p>Une panure extra croustillante associée à un filet de poulet tendre pour une expérience gourmande à chaque bouchée.</p>
+        </div>
+      </article>
 
-<!-- Carte de clôture : le reste de la gamme -->
-<a href="ou-nous-trouver.html" class="product-more-card" data-reveal>
-  <span class="product-more-icon">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
-  </span>
-  <h4>Et bien plus encore</h4>
-  <p>Toute la gamme The Fame est disponible dans nos dépôts DPS Market.</p>
-</a>
+      <article class="product-card" data-reveal style="transition-delay:0.2s">
+        <div class="product-card-media">
+          <img src="/img/tranche roti.webp" alt="Tranche de Rôti The Fame" loading="lazy">
+        </div>
+        <div class="product-card-body">
+          <span class="product-tag">Qualité Artisanale</span>
+          <h3>Tranche Rôti</h3>
+          <p>Des tranches de rôti soigneusement préparées, idéales pour les sandwiches, buffets, plateaux ou une restauration de qualité.</p>
+        </div>
+      </article>
+
+      <!-- Carte de clôture : centrée sur la dernière rangée via grid-column: 2 -->
+      <a href="ou-nous-trouver.html" class="product-more-card" data-reveal style="grid-column: 2;">
+        <span class="product-more-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+        </span>
+        <h4>Et bien plus encore</h4>
+        <p>Toute la gamme The Fame est disponible en dépôt DPS Market.</p>
+      </a>
+
     </div>
   </div>
 </section>
@@ -488,7 +422,7 @@
       </div>
       <div class="stat-item" data-reveal style="transition-delay:0.1s">
         <span class="stat-num">100<sup>%</sup></span>
-        <span class="stat-label">Halal certifié Achahada </span>
+        <span class="stat-label">Halal certifié Achahada</span>
       </div>
       <div class="stat-item" data-reveal style="transition-delay:0.2s">
         <span class="stat-num">−18<sup>°C</sup></span>
@@ -598,22 +532,12 @@
 
 <footer class="site-footer">
   <div class="container">
-
     <div class="footer-top">
-
       <div class="footer-brand">
         <img src="/img/the farme.png" alt="The Fame">
-        <p>
-          Viandes halal premium.<br>
-          La renommée du goût, la fierté du terroir.
-        </p>
-
-        <p style="margin-top:18px;">
-          Distribué exclusivement par
-          <strong>DPS Market</strong>
-        </p>
+        <p>Viandes halal premium.<br>La renommée du goût, la fierté du terroir.</p>
+        <p style="margin-top:18px;">Distribué exclusivement par <strong>DPS Market</strong></p>
       </div>
-
       <div class="footer-col">
         <h5>Navigation</h5>
         <a href="index.html">Accueil</a>
@@ -621,44 +545,28 @@
         <a href="ou-nous-trouver.html">Où nous trouver</a>
         <a href="contact.html">Contact</a>
       </div>
-
       <div class="footer-col">
         <h5>Informations</h5>
         <a href="mentions-legales.html">Mentions légales</a>
         <a href="confidentialite.html">Politique de confidentialité</a>
         <a href="cgv.html">Conditions générales (CGV)</a>
       </div>
-
       <div class="footer-col">
         <h5>Contact</h5>
         <a href="mailto:contact@thefame.fr">contact@thefame.fr</a>
         <a href="https://dpsmarket.com" target="_blank" rel="noopener">DPS Market</a>
         <a href="ou-nous-trouver.html">45 dépôts en France</a>
       </div>
-
     </div>
-
     <div class="footer-bottom">
-
-      <span>
-        © <span id="year"></span> The Fame — Premium Meat. Tous droits réservés.
-      </span>
-
+      <span>© <span id="year"></span> The Fame — Premium Meat. Tous droits réservés.</span>
       <span>
         <a href="mentions-legales.html">Mentions légales</a> •
         <a href="confidentialite.html">Confidentialité</a> •
         <a href="cgv.html">CGV</a>
       </span>
-
-      <span>
-        Site conçu et développé par
-        <a href="https://iyadhadjour.fr" target="_blank" rel="noopener">
-          IyadHadjour.fr
-        </a>
-      </span>
-
+      <span>Site conçu et développé par <a href="https://iyadhadjour.fr" target="_blank" rel="noopener">IyadHadjour.fr</a></span>
     </div>
-
   </div>
 </footer>
 
