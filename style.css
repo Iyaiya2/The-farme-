@@ -229,15 +229,20 @@ h1, h2, h3, h4 {
 }
 
 .btn-outline {
-  color: var(--brown);
-  font-size: 0.88rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  border-bottom: 2px solid var(--brown);
-  padding-bottom: 3px;
-  transition: color 0.2s, border-color 0.2s;
-  text-decoration: none;
+    background: rgba(201,150,26,0.08);
+    color: #E8B84B;
+    border: 2px solid #C9961A;
+    border-radius: 100px;
+    width: 240px;
+    height: 48px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    transition: all .3s ease;
+    backdrop-filter: blur(8px);
 }
 .btn-outline:hover { 
   color: var(--gold); 
