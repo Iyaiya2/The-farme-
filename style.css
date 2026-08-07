@@ -755,7 +755,7 @@ h1, h2, h3, h4 {
   padding-bottom: 3rem;
   border-bottom: 1px solid rgba(245,239,224,0.08);
 }
-.footer-brand img { height: 48px; margin-bottom: 1.2rem; filter: brightness(1.1); }
+.footer-brand img { height: 150px; margin-bottom: 1.2rem; filter: brightness(1.1); }
 .footer-brand p { font-size: 0.84rem; color: rgba(245,239,224,0.38); line-height: 1.7; max-width: 28ch; }
 .footer-col h5 {
   font-family: var(--font-body);
