@@ -1139,12 +1139,44 @@ h1, h2, h3, h4 {
   }
 
   /* Le bouton ne doit jamais casser sur 2 lignes */
-  .btn-primary {
-    padding: 1em 1.2em;
-    letter-spacing: 0.04em;
-    font-size: 0.82rem;
-    white-space: nowrap;
-  }
+  .btn-primary,
+.btn-outline {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 240px;      /* même largeur */
+    height: 48px;      /* même hauteur */
+
+    border-radius: 100px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.btn-primary {
+    background: var(--brown);
+    color: var(--white);
+    border: none;
+    padding: 0;
+}
+
+.btn-outline {
+    background: rgba(201,150,26,0.08);
+    color: #E8B84B;
+    border: 2px solid #C9961A;
+    border-radius: 100px;
+    width: 240px;
+    height: 48px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    transition: all .3s ease;
+    backdrop-filter: blur(8px);
+}
+
 }
 
 @media (max-width: 480px) {
