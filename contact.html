@@ -209,7 +209,7 @@
       <div class="contact-form-wrap" data-reveal>
         <h3>Envoyer un message</h3>
         <p>Notre équipe vous répond dans les plus brefs délais.</p>
-        <form id="contact-form" novalidate>
+        <form id="contact-form" action="https://formspree.io/f/mnpanwby" method="POST">
           <div class="form-row">
             <div class="field">
               <label for="nom">Nom complet</label>
@@ -217,13 +217,27 @@
             </div>
             <div class="field">
               <label for="email">Email</label>
-              <input type="email" id="email" name="email" placeholder="vous@exemple.fr" required>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="vous@exemple.fr"
+                pattern="^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$"
+                title="Veuillez saisir une adresse email valide (ex: vous@exemple.fr)"
+                required>
             </div>
           </div>
           <div class="form-row">
             <div class="field">
               <label for="telephone">Téléphone</label>
-              <input type="tel" id="telephone" name="telephone" placeholder="06 00 00 00 00">
+              <input
+                type="tel"
+                id="telephone"
+                name="telephone"
+                placeholder="06 00 00 00 00"
+                pattern="^(0|\+33\s?)[1-9](\s?\d{2}){4}$"
+                title="Veuillez saisir un numéro de téléphone français valide (ex: 06 00 00 00 00)"
+                required>
             </div>
             <div class="field">
               <label for="sujet">Sujet</label>
@@ -277,7 +291,7 @@
             </div>
             <div>
               <h4>Réseau</h4>
-              <p>45 dépôts DPS Market en France</p>
+              <p>45 dépôts DPS Market </p>
             </div>
           </div>
         </div>
@@ -346,7 +360,7 @@
         <h5>Contact</h5>
         <a href="mailto:contact@thefame.fr">contact@thefame.fr</a>
         <a href="https://dpsmarket.com" target="_blank" rel="noopener">DPS Market</a>
-        <a href="ou-nous-trouver.html">45 dépôts </a>
+        <a href="ou-nous-trouver.html">Plus de 40 dépôts</a>
       </div>
 
     </div>
@@ -375,5 +389,42 @@
   </div>
 </footer>
 <script src="script.js"></script>
+<script>
+(function () {
+  const form = document.getElementById('contact-form');
+  const successMsg = document.getElementById('form-success');
+  if (!form) return;
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+
+    const data = new FormData(form);
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Envoi en cours...';
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (response.ok) {
+        form.reset();
+        successMsg.classList.add('show');
+      } else {
+        alert("Une erreur est survenue, veuillez réessayer.");
+      }
+    } catch (error) {
+      alert("Une erreur est survenue, veuillez réessayer.");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalText;
+    }
+  });
+})();
+</script>
 </body>
 </html>
