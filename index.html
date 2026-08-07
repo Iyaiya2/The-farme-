@@ -169,6 +169,60 @@
     padding: 0;
   }
 }
+
+/* ==========================================================
+   CARTE "PLUS DE PRODUITS" — clôt la grille produits
+   ========================================================== */
+.product-more-card {
+  background: transparent;
+  border: 1.5px dashed var(--line-gold);
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2.4rem 1.8rem;
+  min-height: 180px;
+  transition: border-color 0.3s var(--ease), background 0.3s var(--ease), transform 0.3s var(--ease);
+}
+.product-more-card:hover {
+  border-color: var(--gold);
+  background: var(--cream-alt);
+  transform: translateY(-4px);
+}
+.product-more-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--cream-alt);
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  transition: background 0.3s, color 0.3s;
+}
+.product-more-card:hover .product-more-icon {
+  background: var(--brown);
+  color: var(--gold-light);
+}
+.product-more-icon svg { width: 18px; height: 18px; }
+.product-more-card h4 {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brown);
+  margin-bottom: 0.4rem;
+}
+.product-more-card p {
+  font-size: 0.8rem;
+  color: var(--brown-soft);
+  line-height: 1.55;
+  max-width: 26ch;
+}
 </style>
 </head>
 <body>
@@ -364,7 +418,7 @@
   </div>
   <div class="product-card-body">
     <span class="product-tag">Croustillant</span>
-    <h3>Nuggets de Poulet</h3>
+    <h3>Nuggets</h3>
     <p>Des nuggets dorés et croustillants à l'extérieur, moelleux à l'intérieur, appréciés aussi bien par les professionnels que les familles.</p>
   </div>
   <div class="product-card-arrow">
@@ -398,7 +452,7 @@
   </div>
   <div class="product-card-body">
     <span class="product-tag">Qualité Artisanale</span>
-    <h3>Tranche de Rôti</h3>
+    <h3>Tranche Rôti</h3>
     <p>Des tranches de rôti soigneusement préparées, idéales pour les sandwiches, buffets, plateaux ou une restauration de qualité.</p>
   </div>
   <div class="product-card-arrow">
@@ -407,6 +461,15 @@
     </svg>
   </div>
 </article>
+
+<!-- Carte de clôture : le reste de la gamme -->
+<a href="ou-nous-trouver.html" class="product-more-card" data-reveal>
+  <span class="product-more-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+  </span>
+  <h4>Et bien plus encore</h4>
+  <p>Toute la gamme The Fame est disponible dans nos dépôts DPS Market.</p>
+</a>
     </div>
   </div>
 </section>

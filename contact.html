@@ -168,6 +168,11 @@
     padding: 0;
   }
 }
+
+/* Contact : formulaire à gauche, coordonnées à droite (desktop/tablette uniquement) */
+@media (min-width: 1025px) {
+  .contact-grid { grid-template-columns: 1.4fr 1fr; }
+}
 </style>
 </head>
 <body>
@@ -201,7 +206,49 @@
 <section class="contact-section">
   <div class="container">
     <div class="contact-grid">
-      <div class="contact-info" data-reveal>
+      <div class="contact-form-wrap" data-reveal>
+        <h3>Envoyer un message</h3>
+        <p>Notre équipe vous répond dans les plus brefs délais.</p>
+        <form id="contact-form" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="nom">Nom complet</label>
+              <input type="text" id="nom" name="nom" placeholder="Votre nom" required>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="vous@exemple.fr" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="telephone">Téléphone</label>
+              <input type="tel" id="telephone" name="telephone" placeholder="06 00 00 00 00">
+            </div>
+            <div class="field">
+              <label for="sujet">Sujet</label>
+              <select id="sujet" name="sujet">
+                <option value="produit">Question produit</option>
+                <option value="distribution">Distribution / dépôt</option>
+                <option value="partenariat">Partenariat professionnel</option>
+                <option value="autre">Autre</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Votre message..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;justify-content:center;display:flex;">Envoyer le message</button>
+          <p class="form-note">En envoyant ce formulaire, vous acceptez d'être recontacté par l'équipe The Fame.</p>
+          <div class="form-success" id="form-success">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+            Merci, votre message a bien été pris en compte.
+          </div>
+        </form>
+      </div>
+
+      <div class="contact-info" data-reveal style="transition-delay:0.12s">
         <p class="section-label" style="color:var(--gold-light)">Nos coordonnées</p>
         <h3>À votre écoute</h3>
         <p>Pour toute question sur les produits, la distribution ou un partenariat avec DPS Market.</p>
@@ -245,48 +292,6 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>
           </a>
         </div>
-      </div>
-
-      <div class="contact-form-wrap" data-reveal style="transition-delay:0.12s">
-        <h3>Envoyer un message</h3>
-        <p>Notre équipe vous répond dans les plus brefs délais.</p>
-        <form id="contact-form" novalidate>
-          <div class="form-row">
-            <div class="field">
-              <label for="nom">Nom complet</label>
-              <input type="text" id="nom" name="nom" placeholder="Votre nom" required>
-            </div>
-            <div class="field">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" placeholder="vous@exemple.fr" required>
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="field">
-              <label for="telephone">Téléphone</label>
-              <input type="tel" id="telephone" name="telephone" placeholder="06 00 00 00 00">
-            </div>
-            <div class="field">
-              <label for="sujet">Sujet</label>
-              <select id="sujet" name="sujet">
-                <option value="produit">Question produit</option>
-                <option value="distribution">Distribution / dépôt</option>
-                <option value="partenariat">Partenariat professionnel</option>
-                <option value="autre">Autre</option>
-              </select>
-            </div>
-          </div>
-          <div class="field">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" placeholder="Votre message..." required></textarea>
-          </div>
-          <button type="submit" class="btn-primary" style="width:100%;justify-content:center;display:flex;">Envoyer le message</button>
-          <p class="form-note">En envoyant ce formulaire, vous acceptez d'être recontacté par l'équipe The Fame.</p>
-          <div class="form-success" id="form-success">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
-            Merci, votre message a bien été pris en compte.
-          </div>
-        </form>
       </div>
     </div>
   </div>
@@ -341,7 +346,7 @@
         <h5>Contact</h5>
         <a href="mailto:contact@thefame.fr">contact@thefame.fr</a>
         <a href="https://dpsmarket.com" target="_blank" rel="noopener">DPS Market</a>
-        <a href="ou-nous-trouver.html">45 dépôts en France</a>
+        <a href="ou-nous-trouver.html">45 dépôts </a>
       </div>
 
     </div>

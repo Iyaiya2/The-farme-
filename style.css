@@ -787,17 +787,49 @@ h1, h2, h3, h4 {
 
 /* ---- PAGE HERO ---- */
 .page-hero {
-  padding: 10rem 0 5rem;
+  position: relative;
+  overflow: hidden;
+  padding: clamp(6.5rem, 6vw + 2.5rem, 7.5rem) 0 1.6rem;
   text-align: center;
   background: var(--white);
   border-bottom: 1px solid var(--line);
 }
-.page-hero h1 { font-size: clamp(2.5rem, 5vw, 4rem); color: var(--brown); margin-bottom: 1rem; }
-.page-hero p { font-size: 1rem; color: var(--brown-soft); max-width: 54ch; margin: 0 auto; line-height: 1.8; }
-.page-hero .section-label { justify-content: center; margin-bottom: 1.5rem; }
+.page-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(201,150,26,0.10) 0%, transparent 58%);
+  pointer-events: none;
+}
+.page-hero .container { position: relative; z-index: 1; }
+.page-hero h1 { font-size: clamp(2rem, 3.4vw, 2.7rem); color: var(--brown); margin-bottom: 0.6rem; }
+.page-hero p { font-size: 0.92rem; color: var(--brown-soft); max-width: 54ch; margin: 0 auto; line-height: 1.6; }
+.page-hero .section-label { justify-content: center; margin-bottom: 0.7rem; }
+
+.page-hero-scroll {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 2.2rem;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brown-soft);
+  opacity: 0.55;
+}
+.page-hero-scroll svg {
+  width: 15px; height: 15px;
+  animation: page-hero-bounce 1.8s ease-in-out infinite;
+}
+@keyframes page-hero-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
 
 /* ---- ABOUT PAGE ---- */
-.about-story { padding: 7rem 0; }
+.about-story { padding: 4.5rem 0 7rem; }
 .story-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -818,7 +850,7 @@ h1, h2, h3, h4 {
 .story-text p:last-of-type { margin-bottom: 2rem; }
 
 /* ---- CONTACT PAGE ---- */
-.contact-section { padding: 5rem 0 7rem; }
+.contact-section { padding: 3rem 0 7rem; }
 .contact-grid {
   display: grid;
   grid-template-columns: 1fr 1.4fr;
@@ -912,7 +944,7 @@ h1, h2, h3, h4 {
 .form-success svg { color: var(--gold); width: 18px; height: 18px; flex-shrink: 0; }
 
 /* ---- OU TROUVER ---- */
-.how-section { padding: 5rem 0 4rem; background: var(--white); }
+.how-section { padding: 2.5rem 0 3.5rem; background: var(--white); }
 .how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3.5rem; }
 .how-card {
   background: var(--cream);
@@ -1094,6 +1126,25 @@ h1, h2, h3, h4 {
   .depots-grid { grid-template-columns: repeat(2, 1fr); }
   .process-steps { grid-template-columns: 1fr; }
   .products-section, .values-section, .cta-section, .process-section { padding: 5rem 0; }
+  .page-hero { padding: clamp(5.5rem, 20vw, 6.5rem) 0 1.4rem; }
+  .about-story { padding: 3rem 0 5rem; }
+  .contact-section { padding: 2.5rem 0 5rem; }
+  .how-section { padding: 2rem 0 2.5rem; }
+
+  /* Cartes contact : moins de padding pour ne pas écraser le contenu en largeur */
+  .contact-form-wrap,
+  .contact-info {
+    padding: 1.8rem 1.5rem;
+    border-radius: 18px;
+  }
+
+  /* Le bouton ne doit jamais casser sur 2 lignes */
+  .btn-primary {
+    padding: 1em 1.2em;
+    letter-spacing: 0.04em;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
 }
 
 @media (max-width: 480px) {
@@ -1102,6 +1153,7 @@ h1, h2, h3, h4 {
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  .page-hero-scroll svg { animation: none; }
 }
 
 @media (max-width: 640px) {
@@ -1120,3 +1172,17 @@ h1, h2, h3, h4 {
     background: var(--brown);
   }
 }
+
+/* ==========================================================
+   AJUSTEMENTS — pages secondaires plus compactes et harmonisées
+   (À propos / Contact / Où nous trouver)
+   ========================================================== */
+
+/* Hero de page nettement plus court : moins de vide au premier écran */
+.geo-section { padding-top: 1.2rem; }
+
+/* Rapproche la story-section de la page À propos du hero */
+.about-story { padding-top: 2.2rem; }
+
+/* Contact : resserre légèrement sous le hero raccourci */
+.contact-section { padding-top: 2rem; }

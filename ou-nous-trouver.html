@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Où nous trouver — The Fame | Premium Meat</title>
-<meta name="description" content="Trouvez The Fame dans les 45 dépôts DPS Market partout en France.">
+<meta name="description" content="Trouvez The Fame dans les 45 dépôts DPS Market partout en France. Géolocalisez-vous pour trouver le dépôt le plus proche en un clic.">
 <link rel="icon" href="/img/the farme.png">
 <link rel="stylesheet" href="style.css">
 <style>
@@ -58,12 +58,6 @@
 
 /* ==========================================================
    PRODUITS SUR LE PLATEAU EN BOIS
-   Tout est calé en % par rapport au conteneur .product-scene,
-   qui suit lui-même le ratio réel de l'image du plateau
-   (aspect-ratio). Résultat : plateau ET sachets grandissent
-   ensemble, dans les mêmes proportions, sur toutes les tailles
-   d'écran — clamp()/min() adapte la taille globale en douceur
-   entre mobile et grand desktop, sans media queries séparées.
    ========================================================== */
 
 .product-scene {
@@ -73,9 +67,6 @@
   position: relative;
 }
 
-/* Le plateau définit la hauteur du conteneur via son ratio réel.
-   ⚠️ Remplace 640/380 par la largeur/hauteur EXACTE en px
-   de ton nouveau fichier "image-Photoroom - 2026-08-06T123714.720.png" */
 .product-plank-wrap {
   position: relative;
   width: 100%;
@@ -99,7 +90,7 @@
   z-index: 2;
   width: 84%;
   left: 8%;
-  bottom: 35%; /* ← SEULE valeur à ajuster à l'œil pour poser les sachets pile sur le plateau */
+  bottom: 35%;
 }
 
 .product-stage {
@@ -124,7 +115,6 @@
   transform: translateY(-4%);
 }
 
-/* Ombre de contact : se fond dans le grain du bois */
 .product-shadow {
   width: 60%;
   height: 8%;
@@ -135,29 +125,26 @@
 }
 
 @media (max-width: 640px) {
-  /* Cache plateau, ombres, sachets 1 et 3 */
   .product-plank-wrap { display: none; }
   .product-shadow { display: none; }
   .product-stage:nth-child(1) { display: none; }
   .product-stage:nth-child(3) { display: none; }
 
-  /* Galerie en flux normal, plus positionnée en absolute */
   .hero-right-gallery {
-  position: relative;
-  bottom: auto;
-  left: auto;
-  width: 100%;
-  justify-content: center;
-  align-items: center;
-  padding: 0; /* ← était 2rem 0 0 */
-}
+    position: relative;
+    bottom: auto;
+    left: auto;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+  }
 
-  /* Sachet centré et grand */
   .product-stage:nth-child(2) {
-  width: 55%;
-  transform: none;
-  display: flex;
-}
+    width: 55%;
+    transform: none;
+    display: flex;
+  }
 
   .product-stage:nth-child(2) img {
     filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.6));
@@ -167,6 +154,249 @@
     max-width: 100% !important;
     padding: 0;
   }
+}
+
+/* ==========================================================
+   GÉOLOCALISATION — TROUVER LE DÉPÔT LE PLUS PROCHE
+   ========================================================== */
+
+.geo-section {
+  padding: 1.2rem 0 3.5rem;
+  background: var(--white);
+}
+
+#dps-geo-wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 14% 18%, rgba(232,184,75,0.16) 0%, transparent 45%),
+    radial-gradient(circle at 88% 82%, rgba(232,184,75,0.10) 0%, transparent 50%),
+    linear-gradient(150deg, var(--brown) 0%, var(--brown-mid) 65%, var(--brown) 100%);
+  padding: 3.2rem 3rem;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(44,26,14,0.22);
+  border: 1px solid rgba(232,184,75,0.18);
+}
+
+#dps-geo-wrap::before {
+  content: '';
+  position: absolute;
+  top: -40px;
+  right: -30px;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle, rgba(232,184,75,0.14) 0%, transparent 70%);
+  pointer-events: none;
+}
+#dps-geo-wrap::after {
+  content: '';
+  position: absolute;
+  bottom: -60px;
+  left: -40px;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle, rgba(232,184,75,0.10) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.dps-geo-icon-big {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(232,184,75,0.14);
+  border: 1px solid rgba(232,184,75,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.3rem;
+  color: var(--gold-light);
+  position: relative;
+  z-index: 1;
+}
+.dps-geo-icon-big svg { width: 26px; height: 26px; }
+
+.dps-geo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: rgba(245,239,224,0.08);
+  border: 1px solid rgba(232,184,75,0.28);
+  border-radius: 100px;
+  padding: 0.5em 1.2em;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 1.2rem;
+  position: relative;
+  z-index: 1;
+}
+.dps-geo-badge .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold-light);
+  animation: dps-blink 2s infinite;
+  flex-shrink: 0;
+}
+@keyframes dps-blink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+
+#dps-geo-wrap h2 {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  color: var(--cream);
+  margin-bottom: 0.6rem;
+  font-weight: 300;
+}
+#dps-geo-wrap h2 em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+.dps-geo-sub {
+  position: relative;
+  z-index: 1;
+  font-size: 0.92rem;
+  color: rgba(245,239,224,0.6);
+  max-width: 46ch;
+  margin: 0 auto 2rem;
+  line-height: 1.65;
+}
+
+#dps-geo-btn {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.1rem;
+  background: var(--gold);
+  color: var(--brown);
+  border: none;
+  border-radius: 100px;
+  padding: 1.15em 2.6em;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 14px 34px rgba(0,0,0,0.28);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  overflow: hidden;
+}
+#dps-geo-btn::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+  transition: left 0.55s ease;
+}
+#dps-geo-btn:hover::before { left: 140%; }
+#dps-geo-btn:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.32);
+}
+#dps-geo-btn:active { transform: translateY(0) scale(0.98); }
+#dps-geo-btn:disabled { opacity: 0.75; cursor: not-allowed; transform: none; }
+
+.dps-btn-icon {
+  display: flex;
+  flex-shrink: 0;
+  color: var(--brown);
+  animation: dps-pulse 2.5s ease-in-out infinite;
+}
+.dps-btn-icon svg { width: 22px; height: 22px; }
+@keyframes dps-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+.dps-spinner {
+  width: 20px; height: 20px;
+  border: 2px solid rgba(44,26,14,0.25);
+  border-top-color: var(--brown);
+  border-radius: 50%;
+  animation: dps-spin 0.8s linear infinite;
+}
+@keyframes dps-spin { to { transform: rotate(360deg); } }
+
+.dps-btn-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.3;
+  text-align: left;
+}
+.dps-btn-text span:first-child {
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--brown);
+}
+.dps-btn-sub {
+  font-size: 0.74rem;
+  font-weight: 400;
+  color: rgba(44,26,14,0.65);
+  letter-spacing: 0.01em;
+  margin-top: 2px;
+}
+
+.dps-btn-arrow {
+  display: flex;
+  flex-shrink: 0;
+  color: var(--brown);
+  opacity: 0.75;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+.dps-btn-arrow svg { width: 16px; height: 16px; }
+#dps-geo-btn:hover .dps-btn-arrow { transform: translateX(5px); opacity: 1; }
+
+.dps-geo-hint {
+  position: relative;
+  z-index: 1;
+  margin-top: 1.4rem;
+  font-size: 0.8rem;
+  color: rgba(245,239,224,0.42);
+  line-height: 1.6;
+  max-width: 48ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ── Tablette ── */
+@media (min-width: 600px) and (max-width: 1024px) {
+  #dps-geo-wrap { padding: 2.6rem 2rem; }
+  #dps-geo-btn {
+    padding: 1em 2.1em;
+    font-size: 0.84rem;
+    gap: 0.9rem;
+  }
+  .dps-btn-icon svg { width: 20px; height: 20px; }
+}
+
+/* ── Mobile ── */
+@media (max-width: 599px) {
+  .geo-section { padding: 0.8rem 0 2.5rem; }
+  #dps-geo-wrap { padding: 2.2rem 1.4rem; border-radius: 22px; }
+  #dps-geo-wrap h2 { font-size: 1.5rem; }
+  #dps-geo-btn {
+    display: flex;
+    width: 100%;
+    padding: 1em 1.3em;
+    font-size: 0.82rem;
+    border-radius: 16px;
+    gap: 0.8rem;
+  }
+  .dps-btn-icon svg { width: 19px; height: 19px; }
+  .dps-btn-text span:first-child { font-size: 0.82rem; }
+  .dps-btn-sub { font-size: 0.7rem; }
 }
 </style>
 </head>
@@ -198,6 +428,44 @@
   </div>
 </section>
 
+<!-- GÉOLOCALISATION -->
+<section class="geo-section" data-reveal>
+  <div class="container">
+    <div id="dps-geo-wrap">
+      <div class="dps-geo-icon-big">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-7.58 8-13a8 8 0 10-16 0c0 5.42 8 13 8 13z"/>
+          <circle cx="12" cy="9" r="2.5"/>
+        </svg>
+      </div>
+      <div class="dps-geo-badge">
+        <span class="dot"></span>
+        Géolocalisation disponible
+      </div>
+      <h2>Le dépôt le plus proche,<br><em>en un clic</em></h2>
+      <p class="dps-geo-sub">Nous détectons votre position et vous redirigeons directement vers la fiche du dépôt DPS Market le plus proche de chez vous.</p>
+      <button id="dps-geo-btn" onclick="dpsGeolocate()">
+        <span class="dps-btn-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-7.58 8-13a8 8 0 10-16 0c0 5.42 8 13 8 13z"/>
+            <circle cx="12" cy="9" r="2.5"/>
+          </svg>
+        </span>
+        <span class="dps-btn-text">
+          <span>Trouver le dépôt le plus proche</span>
+          <span class="dps-btn-sub">+45 dépôts en France, Espagne &amp; Sénégal</span>
+        </span>
+        <span class="dps-btn-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </span>
+      </button>
+      <p class="dps-geo-hint">Un clic suffit — aucune donnée n'est conservée, la position sert uniquement à trouver le dépôt le plus proche.</p>
+    </div>
+  </div>
+</section>
+
 <section class="how-section">
   <div class="container">
     <div data-reveal>
@@ -208,7 +476,7 @@
       <div class="how-card" data-reveal>
         <span class="how-num">1</span>
         <h4>Localisez votre dépôt</h4>
-        <p>Consultez la liste ci-dessous ou rendez-vous sur dpsmarket.com pour trouver le dépôt le plus proche de votre ville.</p>
+        <p>Utilisez la géolocalisation ci-dessus ou consultez la liste ci-dessous pour trouver le dépôt le plus proche de votre ville.</p>
       </div>
       <div class="how-card" data-reveal style="transition-delay:0.1s">
         <span class="how-num">2</span>
@@ -238,186 +506,303 @@
     </div>
 
     <div class="depots-grid" id="depots-grid">
+
+      <!-- SÉNÉGAL -->
       <div class="depot-card" data-region="senegal" data-reveal>
         <span class="depot-region">Sénégal</span>
         <h3>DPS Market — Dakar</h3>
         <p>Dakar<br>Sénégal</p>
-        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a class="depot-link" href="https://dpsmarket.com/poste/dakar/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
       </div>
+
+      <!-- ESPAGNE -->
       <div class="depot-card" data-region="espagne" data-reveal>
         <span class="depot-region">Espagne</span>
         <h3>DPS Market — Alicante</h3>
         <p>Alicante<br>Espagne</p>
-        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a class="depot-link" href="https://dpsmarket.com/poste/nuevo-deposito-en-alicante-espana/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
       </div>
       <div class="depot-card" data-region="espagne" data-reveal>
         <span class="depot-region">Espagne</span>
         <h3>DPS Market — Barcelone</h3>
         <p>Barcelone<br>Espagne</p>
-        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a class="depot-link" href="https://dpsmarket.com/poste/nuevo-deposito-en-barcelona/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
       </div>
       <div class="depot-card" data-region="espagne" data-reveal>
         <span class="depot-region">Espagne</span>
         <h3>DPS Market — Madrid</h3>
         <p>Madrid<br>Espagne</p>
-        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a class="depot-link" href="https://dpsmarket.com/poste/nuevo-deposito-en-madrid-espana/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
       </div>
       <div class="depot-card" data-region="espagne" data-reveal>
         <span class="depot-region">Espagne</span>
         <h3>DPS Market — Valence</h3>
         <p>Valence<br>Espagne</p>
-        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a class="depot-link" href="https://dpsmarket.com/poste/nuevo-deposito-en-valencia/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <!-- FRANCE — Île-de-France -->
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Île-de-France</span>
+        <h3>DPS Market — Villeneuve-La-Garenne</h3>
+        <p>Villeneuve-La-Garenne<br>92</p>
+        <a class="depot-link" href="https://dpsmarket.com/poste/villeneuve-la-garenne-92/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
       </div>
       <div class="depot-card" data-region="france" data-reveal>
         <span class="depot-region">Île-de-France</span>
-        <h3>DPS Market — Aubervilliers</h3>
-        <p>Zone industrielle du Cornillon<br>93300 Aubervilliers</p>
-        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <h3>DPS Market — Saint-Thibault-des-Vignes</h3>
+        <p>Saint-Thibault-des-Vignes<br>77</p>
+        <a class="depot-link" href="https://dpsmarket.com/poste/grossiste-alimentaire-a-saint-thibault-des-vignes/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
       </div>
       <div class="depot-card" data-region="france" data-reveal>
         <span class="depot-region">Île-de-France</span>
-        <h3>DPS Market — Saint-Denis</h3>
-        <p>Rue du Landy<br>93200 Saint-Denis</p>
-        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <h3>DPS Market — Le Thillay</h3>
+        <p>Le Thillay<br>95</p>
+        <a class="depot-link" href="https://dpsmarket.com/poste/grossiste-alimentaire-a-le-thillay-95/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
       </div>
       <div class="depot-card" data-region="france" data-reveal>
         <span class="depot-region">Île-de-France</span>
-        <h3>DPS Market — Évry</h3>
-        <p>Centre commercial Évry 2<br>91000 Évry-Courcouronnes</p>
-        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <h3>DPS Market — Morangis</h3>
+        <p>Morangis<br>91</p>
+        <a class="depot-link" href="https://dpsmarket.com/poste/grossiste-alimentaire-a-morangis-91/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
       </div>
       <div class="depot-card" data-region="france" data-reveal>
         <span class="depot-region">Île-de-France</span>
-        <h3>DPS Market — Aulnay-sous-Bois</h3>
-        <p>Parc d'activités du Bas Pays<br>93600 Aulnay-sous-Bois</p>
-        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <h3>DPS Market — Saint-Ouen-L'Aumône</h3>
+        <p>Saint-Ouen-L'Aumône<br>95</p>
+        <a class="depot-link" href="https://dpsmarket.com/poste/grossiste-alimentaire-a-saint-ouen-laumone-95/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
       </div>
       <div class="depot-card" data-region="france" data-reveal>
         <span class="depot-region">Île-de-France</span>
-        <h3>DPS Market — Créteil</h3>
-        <p>Zone commerciale Créteil Soleil<br>94000 Créteil</p>
-        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <h3>DPS Market — Villepinte</h3>
+        <p>Villepinte<br>93</p>
+        <a class="depot-link" href="https://dpsmarket.com/poste/grossiste-alimentaire-a-villepinte-93/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
       </div>
       <div class="depot-card" data-region="france" data-reveal>
         <span class="depot-region">Île-de-France</span>
-        <h3>DPS Market — Argenteuil</h3>
-        <p>Rue de la Bâclerie<br>95100 Argenteuil</p>
-        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <h3>DPS Market — Melun</h3>
+        <p>Melun<br>77</p>
+        <a class="depot-link" href="https://dpsmarket.com/poste/melun-77/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Île-de-France</span>
+        <h3>DPS Market — Creil</h3>
+        <p>Creil<br>60</p>
+        <a class="depot-link" href="https://dpsmarket.com/poste/grossiste-alimentaire-a-creil-60/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Île-de-France</span>
+        <h3>DPS Market — Meaux</h3>
+        <p>Meaux<br>77</p>
+        <a class="depot-link" href="https://dpsmarket.com/poste/meaux-77/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Île-de-France</span>
+        <h3>DPS Market — Épinay-sur-Seine</h3>
+        <p>Épinay-sur-Seine<br>93</p>
+        <a class="depot-link" href="https://dpsmarket.com/poste/epinay-sur-seine-93/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Île-de-France</span>
+        <h3>DPS Market — Nanterre</h3>
+        <p>Nanterre<br>92</p>
+        <a class="depot-link" href="https://dpsmarket.com/poste/nanterre-92/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Île-de-France</span>
+        <h3>DPS Market — Buchelay</h3>
+        <p>Buchelay<br>78</p>
+        <a class="depot-link" href="https://dpsmarket.com/poste/grossiste-alimentaire-a-buchelay-78/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Île-de-France</span>
+        <h3>DPS Market — Coignières</h3>
+        <p>Coignières<br>78</p>
+        <a class="depot-link" href="https://dpsmarket.com/poste/coignieres-78/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <!-- FRANCE — Nord / Pas-de-Calais / Picardie -->
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Nord</span>
+        <h3>DPS Market — Calais</h3>
+        <p>Calais<br>62</p>
+        <a class="depot-link" href="https://dpsmarket.com/poste/grossiste-alimentaire-a-calais/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
       </div>
       <div class="depot-card" data-region="france" data-reveal>
         <span class="depot-region">Nord</span>
-        <h3>DPS Market — Lille</h3>
-        <p>Avenue du Bois<br>59000 Lille</p>
-        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      </div>
-      <div class="depot-card" data-region="france" data-reveal>
-        <span class="depot-region">Nord</span>
-        <h3>DPS Market — Roubaix</h3>
-        <p>Zone de l'Union<br>59100 Roubaix</p>
-        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <h3>DPS Market — Lens</h3>
+        <p>Lens<br>62</p>
+        <a class="depot-link" href="https://dpsmarket.com/poste/grossiste-alimentaire-a-lens/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
       </div>
       <div class="depot-card" data-region="france" data-reveal>
         <span class="depot-region">Nord</span>
         <h3>DPS Market — Amiens</h3>
-        <p>Route de Paris<br>80000 Amiens</p>
-        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <p>Amiens<br>80</p>
+        <a class="depot-link" href="https://dpsmarket.com/poste/amiens-80/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
       </div>
       <div class="depot-card" data-region="france" data-reveal>
-        <span class="depot-region">Est</span>
+        <span class="depot-region">Nord</span>
+        <h3>DPS Market — Saint-Quentin</h3>
+        <p>Saint-Quentin<br>02</p>
+        <a class="depot-link" href="https://dpsmarket.com/poste/grossiste-alimentaire-a-saint-quentin/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Nord</span>
+        <h3>DPS Market — Beauvais</h3>
+        <p>Beauvais<br>60</p>
+        <a class="depot-link" href="https://dpsmarket.com/poste/beauvais/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Nord</span>
+        <h3>DPS Market — Reims</h3>
+        <p>Reims<br>51</p>
+        <a class="depot-link" href="https://dpsmarket.com/poste/grossiste-alimentaire-a-reims/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <!-- FRANCE — Normandie -->
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Normandie</span>
+        <h3>DPS Market — Rouen</h3>
+        <p>Rouen<br>76</p>
+        <a class="depot-link" href="https://dpsmarket.com/poste/grossiste-alimentaire-a-rouen/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <!-- FRANCE — Grand Est -->
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Grand Est</span>
         <h3>DPS Market — Strasbourg</h3>
-        <p>Route du Rhin<br>67100 Strasbourg</p>
-        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <p>Strasbourg<br>67</p>
+        <a class="depot-link" href="https://dpsmarket.com/poste/grossiste-alimentaire-a-strasbourg/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
       </div>
       <div class="depot-card" data-region="france" data-reveal>
-        <span class="depot-region">Est</span>
+        <span class="depot-region">Grand Est</span>
         <h3>DPS Market — Metz</h3>
-        <p>Zone artisanale de Borny<br>57000 Metz</p>
-        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <p>Metz<br>57</p>
+        <a class="depot-link" href="https://dpsmarket.com/poste/metz-57/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
       </div>
       <div class="depot-card" data-region="france" data-reveal>
-        <span class="depot-region">Est</span>
-        <h3>DPS Market — Dijon</h3>
-        <p>Avenue du Drapeau<br>21000 Dijon</p>
-        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <span class="depot-region">Grand Est</span>
+        <h3>DPS Market — Mulhouse</h3>
+        <p>Mulhouse<br>68</p>
+        <a class="depot-link" href="https://dpsmarket.com/poste/grossiste-alimentaire-a-mulhouse/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <!-- FRANCE — Ouest / Bretagne -->
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Bretagne</span>
+        <h3>DPS Market — Brest</h3>
+        <p>Brest<br>29</p>
+        <a class="depot-link" href="https://dpsmarket.com/poste/grossiste-alimentaire-a-brest/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
       </div>
       <div class="depot-card" data-region="france" data-reveal>
-        <span class="depot-region">Est</span>
-        <h3>DPS Market — Lyon</h3>
-        <p>Rue des Marronniers<br>69003 Lyon</p>
-        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      </div>
-      <div class="depot-card" data-region="france" data-reveal>
-        <span class="depot-region">Est</span>
-        <h3>DPS Market — Grenoble</h3>
-        <p>Zone industrielle sud<br>38000 Grenoble</p>
-        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      </div>
-      <div class="depot-card" data-region="france" data-reveal>
-        <span class="depot-region">Ouest</span>
-        <h3>DPS Market — Nantes</h3>
-        <p>Boulevard des Poilus<br>44000 Nantes</p>
-        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      </div>
-      <div class="depot-card" data-region="france" data-reveal>
-        <span class="depot-region">Ouest</span>
+        <span class="depot-region">Bretagne</span>
         <h3>DPS Market — Rennes</h3>
-        <p>Zone du Blosne<br>35000 Rennes</p>
-        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <p>Rennes<br>35</p>
+        <a class="depot-link" href="https://dpsmarket.com/poste/grossiste-alimentaire-a-rennes/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <!-- FRANCE — Pays de la Loire -->
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Pays de la Loire</span>
+        <h3>DPS Market — Nantes</h3>
+        <p>Nantes<br>44</p>
+        <a class="depot-link" href="https://dpsmarket.com/poste/grossiste-alimentaire-a-nantes-44/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
       </div>
       <div class="depot-card" data-region="france" data-reveal>
-        <span class="depot-region">Ouest</span>
-        <h3>DPS Market — Le Mans</h3>
-        <p>Avenue Georges Durand<br>72000 Le Mans</p>
-        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <span class="depot-region">Pays de la Loire</span>
+        <h3>DPS Market — Saint-Herblain</h3>
+        <p>Saint-Herblain<br>44</p>
+        <a class="depot-link" href="https://dpsmarket.com/poste/saint-herblain-44/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
       </div>
       <div class="depot-card" data-region="france" data-reveal>
-        <span class="depot-region">Ouest</span>
+        <span class="depot-region">Pays de la Loire</span>
+        <h3>DPS Market — La Roche-sur-Yon</h3>
+        <p>La Roche-sur-Yon<br>85</p>
+        <a class="depot-link" href="https://dpsmarket.com/poste/grossiste-alimentaire-a-la-roche-sur-yon/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Pays de la Loire</span>
+        <h3>DPS Market — Angers</h3>
+        <p>Angers<br>49</p>
+        <a class="depot-link" href="https://dpsmarket.com/poste/grossiste-alimentaire-a-angers-49-halal/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <!-- FRANCE — Centre -->
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Centre-Val de Loire</span>
         <h3>DPS Market — Tours</h3>
-        <p>Rue de la Halte<br>37000 Tours</p>
-        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <p>Tours<br>37</p>
+        <a class="depot-link" href="https://dpsmarket.com/poste/grossiste-alimentaire-a-tours/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <!-- FRANCE — Auvergne-Rhône-Alpes -->
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Auvergne-Rhône-Alpes</span>
+        <h3>DPS Market — Grenoble</h3>
+        <p>Grenoble<br>38</p>
+        <a class="depot-link" href="https://dpsmarket.com/poste/grossiste-alimentaire-a-grenoble/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
       </div>
       <div class="depot-card" data-region="france" data-reveal>
-        <span class="depot-region">Sud-Est</span>
+        <span class="depot-region">Auvergne-Rhône-Alpes</span>
+        <h3>DPS Market — La Motte Servolex</h3>
+        <p>La Motte Servolex<br>73</p>
+        <a class="depot-link" href="https://dpsmarket.com/poste/grossiste-alimentaire-a-la-motte-servolex/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Auvergne-Rhône-Alpes</span>
+        <h3>DPS Market — Saint-Étienne</h3>
+        <p>Saint-Étienne<br>42</p>
+        <a class="depot-link" href="https://dpsmarket.com/poste/saint-etienne-42/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Auvergne-Rhône-Alpes</span>
+        <h3>DPS Market — Vaulx-en-Velin</h3>
+        <p>Vaulx-en-Velin<br>69</p>
+        <a class="depot-link" href="https://dpsmarket.com/poste/vaulx-en-velin/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <!-- FRANCE — PACA -->
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">PACA</span>
         <h3>DPS Market — Marseille</h3>
-        <p>Avenue de la Capelette<br>13010 Marseille</p>
-        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <p>Marseille<br>13</p>
+        <a class="depot-link" href="https://dpsmarket.com/poste/grossiste-alimentaire-a-marseille-13/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
       </div>
       <div class="depot-card" data-region="france" data-reveal>
-        <span class="depot-region">Sud-Est</span>
-        <h3>DPS Market — Nice</h3>
-        <p>Route de Grenoble<br>06200 Nice</p>
-        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      </div>
-      <div class="depot-card" data-region="france" data-reveal>
-        <span class="depot-region">Sud-Est</span>
-        <h3>DPS Market — Montpellier</h3>
-        <p>Rue du Plan de la Tour<br>34000 Montpellier</p>
-        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      </div>
-      <div class="depot-card" data-region="france" data-reveal>
-        <span class="depot-region">Sud-Est</span>
+        <span class="depot-region">PACA</span>
         <h3>DPS Market — Toulon</h3>
-        <p>Zone industrielle de Toulon-Est<br>83100 Toulon</p>
-        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <p>Toulon<br>83</p>
+        <a class="depot-link" href="https://dpsmarket.com/poste/grossiste-alimentaire-a-toulon-83/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
       </div>
       <div class="depot-card" data-region="france" data-reveal>
-        <span class="depot-region">Sud-Ouest</span>
-        <h3>DPS Market — Bordeaux</h3>
-        <p>Route d'Arès<br>33200 Bordeaux</p>
-        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <span class="depot-region">PACA</span>
+        <h3>DPS Market — Avignon</h3>
+        <p>Avignon<br>84</p>
+        <a class="depot-link" href="https://dpsmarket.com/poste/grossiste-alimentaire-a-avignon/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+      <!-- FRANCE — Occitanie -->
+      <div class="depot-card" data-region="france" data-reveal>
+        <span class="depot-region">Occitanie</span>
+        <h3>DPS Market — Nîmes</h3>
+        <p>Nîmes<br>30</p>
+        <a class="depot-link" href="https://dpsmarket.com/poste/nimes-30/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
       </div>
       <div class="depot-card" data-region="france" data-reveal>
-        <span class="depot-region">Sud-Ouest</span>
+        <span class="depot-region">Occitanie</span>
         <h3>DPS Market — Toulouse</h3>
-        <p>Boulevard de l'Embouchure<br>31200 Toulouse</p>
-        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <p>Toulouse<br>31</p>
+        <a class="depot-link" href="https://dpsmarket.com/poste/toulouse-31/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
       </div>
+
+      <!-- FRANCE — Nouvelle-Aquitaine -->
       <div class="depot-card" data-region="france" data-reveal>
-        <span class="depot-region">Sud-Ouest</span>
-        <h3>DPS Market — Pau</h3>
-        <p>Zone d'activité de Saragosse<br>64000 Pau</p>
-        <a class="depot-link" href="https://dpsmarket.com/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <span class="depot-region">Nouvelle-Aquitaine</span>
+        <h3>DPS Market — Bordeaux</h3>
+        <p>Bordeaux<br>33</p>
+        <a class="depot-link" href="https://dpsmarket.com/poste/bordeaux-33/" target="_blank" rel="noopener">Voir sur DPS Market <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
       </div>
+
     </div>
 
     <div class="dps-notice" data-reveal>
@@ -511,6 +896,7 @@
 
 <script src="script.js"></script>
 <script>
+// ---- Filtre régional des dépôts ----
 var filterBtns = document.querySelectorAll('.filter-btn');
 var depotCards = document.querySelectorAll('.depot-card');
 filterBtns.forEach(function(btn) {
@@ -527,6 +913,117 @@ filterBtns.forEach(function(btn) {
     });
   });
 });
+
+// ---- Géolocalisation : trouve le dépôt DPS Market le plus proche ----
+var DPS_DEPOTS = [
+  {name:'Villeneuve-La-Garenne', url:'https://dpsmarket.com/poste/villeneuve-la-garenne-92/', lat:48.9333, lng:2.3333},
+  {name:'Marseille', url:'https://dpsmarket.com/poste/grossiste-alimentaire-a-marseille-13/', lat:43.3469, lng:5.3698},
+  {name:'Barcelone', url:'https://dpsmarket.com/poste/nuevo-deposito-en-barcelona/', lat:41.4930, lng:2.1562},
+  {name:'Calais', url:'https://dpsmarket.com/poste/grossiste-alimentaire-a-calais/', lat:50.9513, lng:1.8587},
+  {name:'Avignon', url:'https://dpsmarket.com/poste/grossiste-alimentaire-a-avignon/', lat:43.9493, lng:4.8059},
+  {name:'Grenoble', url:'https://dpsmarket.com/poste/grossiste-alimentaire-a-grenoble/', lat:45.1667, lng:5.7667},
+  {name:'Madrid', url:'https://dpsmarket.com/poste/nuevo-deposito-en-madrid-espana/', lat:40.3280, lng:-3.7638},
+  {name:'Mulhouse', url:'https://dpsmarket.com/poste/grossiste-alimentaire-a-mulhouse/', lat:47.7938, lng:7.3386},
+  {name:'Brest', url:'https://dpsmarket.com/poste/grossiste-alimentaire-a-brest/', lat:48.4461, lng:-4.4181},
+  {name:'La Motte Servolex', url:'https://dpsmarket.com/poste/grossiste-alimentaire-a-la-motte-servolex/', lat:45.5917, lng:5.8831},
+  {name:'Alicante', url:'https://dpsmarket.com/poste/nuevo-deposito-en-alicante-espana/', lat:38.3452, lng:-0.4815},
+  {name:'La Roche-sur-Yon', url:'https://dpsmarket.com/poste/grossiste-alimentaire-a-la-roche-sur-yon/', lat:46.6706, lng:-1.4262},
+  {name:'Tours', url:'https://dpsmarket.com/poste/grossiste-alimentaire-a-tours/', lat:47.3833, lng:0.7500},
+  {name:'Reims', url:'https://dpsmarket.com/poste/grossiste-alimentaire-a-reims/', lat:49.2583, lng:4.0317},
+  {name:'Lens', url:'https://dpsmarket.com/poste/grossiste-alimentaire-a-lens/', lat:50.4333, lng:2.8333},
+  {name:'Rouen', url:'https://dpsmarket.com/poste/grossiste-alimentaire-a-rouen/', lat:49.4000, lng:1.0833},
+  {name:'Rennes', url:'https://dpsmarket.com/poste/grossiste-alimentaire-a-rennes/', lat:48.0833, lng:-1.6333},
+  {name:'Creil', url:'https://dpsmarket.com/poste/grossiste-alimentaire-a-creil-60/', lat:49.2500, lng:2.4833},
+  {name:'Saint-Thibault-des-Vignes', url:'https://dpsmarket.com/poste/grossiste-alimentaire-a-saint-thibault-des-vignes/', lat:48.8667, lng:2.7167},
+  {name:'Toulon', url:'https://dpsmarket.com/poste/grossiste-alimentaire-a-toulon-83/', lat:43.1167, lng:5.8833},
+  {name:'Le Thillay', url:'https://dpsmarket.com/poste/grossiste-alimentaire-a-le-thillay-95/', lat:49.0000, lng:2.4667},
+  {name:'Valencia', url:'https://dpsmarket.com/poste/nuevo-deposito-en-valencia/', lat:39.5019, lng:-0.4404},
+  {name:'Angers', url:'https://dpsmarket.com/poste/grossiste-alimentaire-a-angers-49-halal/', lat:47.4500, lng:-0.5167},
+  {name:'Morangis', url:'https://dpsmarket.com/poste/grossiste-alimentaire-a-morangis-91/', lat:48.7000, lng:2.3333},
+  {name:'Saint-Ouen-L\'Aumone', url:'https://dpsmarket.com/poste/grossiste-alimentaire-a-saint-ouen-laumone-95/', lat:49.0500, lng:2.1167},
+  {name:'Villepinte', url:'https://dpsmarket.com/poste/grossiste-alimentaire-a-villepinte-93/', lat:48.9667, lng:2.5500},
+  {name:'Saint-Herblain', url:'https://dpsmarket.com/poste/saint-herblain-44/', lat:47.2167, lng:-1.6333},
+  {name:'Toulouse', url:'https://dpsmarket.com/poste/toulouse-31/', lat:43.5167, lng:1.4000},
+  {name:'Bordeaux', url:'https://dpsmarket.com/poste/bordeaux-33/', lat:44.8500, lng:-0.5833},
+  {name:'Melun', url:'https://dpsmarket.com/poste/melun-77/', lat:48.5500, lng:2.6667},
+  {name:'Saint-Quentin', url:'https://dpsmarket.com/poste/grossiste-alimentaire-a-saint-quentin/', lat:49.8500, lng:3.2833},
+  {name:'Strasbourg', url:'https://dpsmarket.com/poste/grossiste-alimentaire-a-strasbourg/', lat:48.7333, lng:7.7667},
+  {name:'Dakar', url:'https://dpsmarket.com/poste/dakar/', lat:14.6928, lng:-17.4467},
+  {name:'Buchelay', url:'https://dpsmarket.com/poste/grossiste-alimentaire-a-buchelay-78/', lat:48.9833, lng:1.6500},
+  {name:'Saint-Etienne', url:'https://dpsmarket.com/poste/saint-etienne-42/', lat:45.4333, lng:4.3833},
+  {name:'Metz', url:'https://dpsmarket.com/poste/metz-57/', lat:49.1167, lng:6.1833},
+  {name:'Meaux', url:'https://dpsmarket.com/poste/meaux-77/', lat:48.9600, lng:2.8900},
+  {name:'Nantes', url:'https://dpsmarket.com/poste/grossiste-alimentaire-a-nantes-44/', lat:47.2333, lng:-1.5500},
+  {name:'Epinay-sur-Seine', url:'https://dpsmarket.com/poste/epinay-sur-seine-93/', lat:48.9500, lng:2.3167},
+  {name:'Nimes', url:'https://dpsmarket.com/poste/nimes-30/', lat:43.8333, lng:4.3500},
+  {name:'Amiens', url:'https://dpsmarket.com/poste/amiens-80/', lat:49.9000, lng:2.3000},
+  {name:'Nanterre', url:'https://dpsmarket.com/poste/nanterre-92/', lat:48.8917, lng:2.2000},
+  {name:'Coignieres', url:'https://dpsmarket.com/poste/coignieres-78/', lat:48.7333, lng:1.9167},
+  {name:'Vaulx-En-Velin', url:'https://dpsmarket.com/poste/vaulx-en-velin/', lat:45.7833, lng:4.9167},
+  {name:'Beauvais', url:'https://dpsmarket.com/poste/beauvais/', lat:49.4333, lng:2.0833}
+];
+
+var DPS_ICON_PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-7.58 8-13a8 8 0 10-16 0c0 5.42 8 13 8 13z"/><circle cx="12" cy="9" r="2.5"/></svg>';
+var DPS_ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
+var DPS_ICON_SPIN = '<span class="dps-spinner"></span>';
+
+function resetGeoBtn() {
+  var btn = document.getElementById('dps-geo-btn');
+  if (!btn) return;
+  btn.disabled = false;
+  btn.querySelector('.dps-btn-text span:first-child').textContent = 'Trouver le dépôt le plus proche';
+  btn.querySelector('.dps-btn-sub').textContent = '+45 dépôts en France, Espagne & Sénégal';
+  btn.querySelector('.dps-btn-icon').innerHTML = DPS_ICON_PIN;
+  btn.onclick = dpsGeolocate;
+}
+
+window.addEventListener('pageshow', function() {
+  resetGeoBtn();
+});
+
+function dpsGeolocate() {
+  var btn = document.getElementById('dps-geo-btn');
+  btn.disabled = true;
+  btn.querySelector('.dps-btn-text span:first-child').textContent = 'Localisation…';
+  btn.querySelector('.dps-btn-sub').textContent = 'Veuillez patienter';
+  btn.querySelector('.dps-btn-icon').innerHTML = DPS_ICON_SPIN;
+
+  if (!navigator.geolocation) {
+    alert("La géolocalisation n'est pas supportée par votre navigateur.");
+    resetGeoBtn();
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(
+    function(pos) {
+      var lat = pos.coords.latitude;
+      var lng = pos.coords.longitude;
+      var closest = null, minDist = Infinity;
+      DPS_DEPOTS.forEach(function(d) {
+        var dLat = (d.lat - lat) * Math.PI / 180;
+        var dLng = (d.lng - lng) * Math.PI / 180;
+        var a = Math.sin(dLat/2)*Math.sin(dLat/2) +
+          Math.cos(lat*Math.PI/180)*Math.cos(d.lat*Math.PI/180)*
+          Math.sin(dLng/2)*Math.sin(dLng/2);
+        var dist = 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+        if (dist < minDist) { minDist = dist; closest = d; }
+      });
+      btn.querySelector('.dps-btn-text span:first-child').textContent = 'Dépôt trouvé !';
+      btn.querySelector('.dps-btn-sub').textContent = closest.name + ' → ' + Math.round(minDist) + ' km';
+      btn.querySelector('.dps-btn-icon').innerHTML = DPS_ICON_CHECK;
+      setTimeout(function() {
+        window.open(closest.url, '_blank');
+        resetGeoBtn();
+      }, 800);
+    },
+    function() {
+      resetGeoBtn();
+      btn.querySelector('.dps-btn-text span:first-child').textContent = 'Localisation refusée';
+      btn.querySelector('.dps-btn-sub').textContent = 'Voir tous les dépôts';
+      btn.onclick = function() { window.open('https://dpsmarket.com/nos-depots/', '_blank'); };
+    }
+  );
+}
 </script>
 </body>
 </html>
