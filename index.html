@@ -206,6 +206,16 @@
   /* Pas de span spécial : elle prend 1 colonne comme les product-card */
   align-self: stretch;
 }
+
+/* Images sur Hostinger — désactiver mix-blend-mode */
+.product-card-media {
+  background: #fff !important;
+}
+.product-card-media img {
+  mix-blend-mode: normal !important;
+  width: 100% !important;
+  object-fit: cover !important;
+}
 </style>
 </head>
 <body>
@@ -305,7 +315,7 @@
 
       <article class="product-card" data-reveal style="transition-delay:0.1s">
         <div class="product-card-media">
-          <img src="/img/lamelles-kebab-wb.webp" alt="Lamelles de Kebab The Fame" loading="lazy">
+          <img src="/img/Lamelles de Kebab.webp" alt="Lamelles de Kebab The Fame" loading="lazy">
         </div>
         <div class="product-card-body">
           <span class="product-tag">Prêt à Servir</span>
@@ -371,12 +381,12 @@
 
       <article class="product-card" data-reveal style="transition-delay:0.1s">
         <div class="product-card-media">
-          <img src="/img/Tenders Classique.webp" alt="Tenders Crispy The Fame" loading="lazy">
+          <img src="/img/Tenders Classique.webp" alt="Tenders Classique The Fame" loading="lazy">
         </div>
         <div class="product-card-body">
-          <span class="product-tag">Texture Premium</span>
-          <h3>Tenders Crispy</h3>
-          <p>Une panure extra croustillante associée à un filet de poulet tendre pour une expérience gourmande à chaque bouchée.</p>
+          <span class="product-tag">Recette Classique</span>
+          <h3>Tenders Classique</h3>
+          <p>Des tenders à la panure dorée et croustillante, moelleux à l'intérieur — le classique indémodable de la gamme.</p>
         </div>
       </article>
 
@@ -568,6 +578,7 @@
 <script src="script.js"></script>
 </body>
 </html>
+
 
 
 
